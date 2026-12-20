@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0d0d;--s1:#121616;--s2:#181e1e;--line:#232b2b;--teal:#1f5a5b;--yel:#fdc900;--ink:#f3f2ec;--mut:#9ba6a5}
+:root{color-scheme:dark;--bg:#0b0d0d;--s1:#121616;--s2:#181e1e;--line:#232b2b;--teal:#1f5a5b;--yel:#fdc900;--ink:#f3f2ec;--ink2:var(--ink2);--mut:#9ba6a5;--on:#0b0d0d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -27,12 +27,12 @@ p{margin:0 0 1em}
 .small{font-size:14px}
 .kick{font-size:14px;font-weight:600;color:var(--yel);margin-bottom:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:0;font:600 16px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer}
-.btn.y{background:var(--yel);color:#0b0d0d}
-.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff33}
+.btn.y{background:var(--yel);color:var(--on)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 20%,transparent)}
 .btn.o:hover{box-shadow:inset 0 0 0 1px var(--yel)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
 
-header{position:sticky;top:0;z-index:5;background:#0b0d0dd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1300px;margin-inline:auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px "Noto Kufi Arabic",sans-serif}
 .brand img{width:44px;height:44px}
@@ -43,21 +43,21 @@ nav a.on{color:var(--ink);background:var(--s2)}
 .hd .btn{flex:none;min-height:42px;padding:0 20px}
 @media(max-width:700px){.hd{flex-wrap:wrap;gap:6px 12px}.lang{margin-inline-start:auto}header nav{order:3;flex-basis:100%;justify-content:flex-start}.brand span{display:none}}
 
-.hero{text-align:center;background:radial-gradient(60% 55% at 50% 0%,#1f5a5b99 0,transparent 70%),var(--bg)}
-.hero .logo{width:clamp(96px,12vw,132px);height:auto;margin:0 auto 26px;filter:drop-shadow(0 18px 40px #1f5a5b88)}
+.hero{text-align:center;background:radial-gradient(60% 55% at 50% 0%,color-mix(in srgb,var(--teal) 60%,transparent) 0,transparent 70%),var(--bg)}
+.hero .logo{width:clamp(96px,12vw,132px);height:auto;margin:0 auto 26px;filter:drop-shadow(0 18px 40px color-mix(in srgb,var(--teal) 53%,transparent))}
 .hero h1{max-width:16em;margin-inline:auto}
-.hero p.lead{font-size:clamp(18px,2vw,21px);color:#d7dcda;max-width:30em;margin:0 auto 28px}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:var(--ink2);max-width:30em;margin:0 auto 28px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .facts{display:flex;gap:28px;justify-content:center;margin-top:26px;color:var(--mut);font-size:15px;flex-wrap:wrap}
 .facts b{color:var(--ink);font-weight:600}
 .stage{max-width:1000px;margin:clamp(36px,5vw,64px) auto 0;position:relative}
-.stage:before{content:"";position:absolute;inset:-1px;border-radius:22px;background:linear-gradient(180deg,#fdc90055,#1f5a5b33 40%,transparent)}
+.stage:before{content:"";position:absolute;inset:-1px;border-radius:22px;background:linear-gradient(180deg,color-mix(in srgb,var(--yel) 33%,transparent),color-mix(in srgb,var(--teal) 20%,transparent) 40%,transparent)}
 .player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 40px 80px #000a}
 .player .th{border-radius:0;height:100%;border:0}
 .player .th i{font-size:clamp(30px,5vw,56px)}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;background:var(--yel);display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 10px 30px #0008}
-.play:before{content:"";border-block:13px solid transparent;border-left:20px solid #0b0d0d;margin-left:5px}
+.play:before{content:"";border-block:13px solid transparent;border-left:20px solid var(--on);margin-left:5px}
 .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;text-align:start;padding:18px 4px 0;max-width:1000px;margin-inline:auto}
 .cap h3{margin:0}
 .lnk{color:var(--yel);font-weight:600;text-decoration:none}
@@ -65,7 +65,7 @@ nav a.on{color:var(--ink);background:var(--s2)}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px}
 .v{text-decoration:none;display:block}
-.th{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;display:grid;place-items:center;padding:16px;text-align:center;border:1px solid var(--line);background:radial-gradient(90% 90% at 30% 20%,var(--g,#1f5a5b) 0,transparent 70%),var(--s1)}
+.th{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;display:grid;place-items:center;padding:16px;text-align:center;border:1px solid var(--line);background:radial-gradient(90% 90% at 30% 20%,var(--g,var(--teal)) 0,transparent 70%),var(--s1)}
 .th i{font:normal 800 clamp(20px,2.4vw,28px)/1.35 "Noto Kufi Arabic",sans-serif;color:var(--ink)}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .th .d{position:absolute;bottom:10px;left:10px;background:#000b;color:#fff;font-size:13px;font-weight:500;padding:1px 8px;border-radius:6px;direction:ltr}
@@ -77,21 +77,21 @@ nav a.on{color:var(--ink);background:var(--s2)}
 .v h3{font-size:16px;line-height:1.6;margin:12px 0 2px}
 .v:hover h3{color:var(--yel)}
 .v .m{font-size:14px;color:var(--mut)}
-@media(prefers-reduced-motion:no-preference){.v .th{transition:transform .25s,border-color .25s}.v:hover .th{transform:translateY(-3px);border-color:#fdc90066}}
+@media(prefers-reduced-motion:no-preference){.v .th{transition:transform .25s,border-color .25s}.v:hover .th{transform:translateY(-3px);border-color:color-mix(in srgb,var(--yel) 40%,transparent)}}
 
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:28px}
 .sec-h h2{margin:0}
 
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .tp{display:flex;flex-direction:column;justify-content:space-between;gap:28px;text-decoration:none;padding:24px;border-radius:16px;background:var(--s1);border:1px solid var(--line);min-height:170px}
-.tp:hover{border-color:#fdc90088}
+.tp:hover{border-color:color-mix(in srgb,var(--yel) 53%,transparent)}
 .tp b{font:800 22px/1.3 "Noto Kufi Arabic",sans-serif}
 .tp span{font-size:15px;color:var(--mut)}
 .tp em{font-style:normal;color:var(--yel);font-size:14px;font-weight:600}
 
-.course{background:radial-gradient(60% 120% at 100% 0%,#fdc90014,transparent 60%),var(--s1);border-block:1px solid var(--line)}
+.course{background:radial-gradient(60% 120% at 100% 0%,color-mix(in srgb,var(--yel) 8%,transparent),transparent 60%),var(--s1);border-block:1px solid var(--line)}
 .course .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.course p{color:#d7dcda}
+.course p{color:var(--ink2)}
 .eps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .eps li{display:flex;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}
 .eps li b{flex:none;font:800 15px "Noto Kufi Arabic",sans-serif;width:2.4em;color:var(--yel)}
@@ -99,7 +99,7 @@ nav a.on{color:var(--ink);background:var(--s2)}
 .eps li em{font-style:normal;font-size:13px;font-weight:600;color:var(--mut);flex:none}
 @media(max-width:820px){.course .wrap{grid-template-columns:minmax(0,1fr)}}
 
-.news{background:radial-gradient(70% 120% at 100% 0%,#1f5a5b66,transparent 60%),var(--s1);border-block:1px solid var(--line)}
+.news{background:radial-gradient(70% 120% at 100% 0%,color-mix(in srgb,var(--teal) 40%,transparent),transparent 60%),var(--s1);border-block:1px solid var(--line)}
 .news .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 form.row{display:flex;gap:10px;flex-wrap:wrap}
 input,select,textarea{font:16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-height:50px;width:100%}
@@ -111,16 +111,16 @@ form.row input{flex:1 1 220px;width:auto;border-radius:999px}
 .tools input{flex:1 1 260px;width:auto;border-radius:999px}
 .chips{display:flex;gap:8px;overflow-x:auto}
 .chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-.chip.on{background:var(--yel);color:#0b0d0d;border-color:var(--yel)}
+.chip.on{background:var(--yel);color:var(--on);border-color:var(--yel)}
 .empty{padding:48px;text-align:center;color:var(--mut)}
-.pagehead{background:radial-gradient(60% 80% at 50% 0%,#1f5a5b66,transparent 70%),var(--bg)}
+.pagehead{background:radial-gradient(60% 80% at 50% 0%,color-mix(in srgb,var(--teal) 40%,transparent),transparent 70%),var(--bg)}
 
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 .offers{display:grid;gap:14px}
 .offer{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:24px}
 .offer h3{color:var(--yel);margin-bottom:6px}
-.offer p{margin:0;color:#d7dcda}
+.offer p{margin:0;color:var(--ink2)}
 
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
@@ -130,6 +130,19 @@ footer nav{flex:none;justify-content:flex-start}
 .lang:hover{border-color:var(--yel)}
 [dir=ltr] .hero h1,[dir=ltr] h1,[dir=ltr] h2{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em}
 [data-view]{display:none}[data-view].show{display:block}
+
+.cs .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.cs.noimg .wrap{display:block;max-width:820px;text-align:center}
+.cs img{border-radius:18px;width:100%;height:auto;border:1px solid var(--line)}
+.cs p,.pg p{white-space:pre-line;color:var(--ink2)}
+@media(max-width:820px){.cs .wrap{grid-template-columns:minmax(0,1fr)}}
+.pg .blocks{max-width:820px;margin-inline:auto}
+.pg .blocks>*{margin:0 0 22px}
+.pg .blocks img{border-radius:16px;width:100%;height:auto;border:1px solid var(--line)}
+.pg .vid{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.pg .vid iframe{width:100%;height:100%;border:0}
+.pvbar{position:fixed;bottom:14px;inset-inline:14px;z-index:9;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 18px;border-radius:14px;background:var(--yel);color:var(--on);font-weight:600;box-shadow:0 10px 40px #0009}
+.pvbar a{color:inherit}
 </style>
 </head>
 <body>
@@ -137,7 +150,7 @@ footer nav{flex:none;justify-content:flex-start}
 <header>
   <div class="hd">
     <a class="brand" href="#home" aria-label="دليلك، الصفحة الرئيسية"><img src="logo.png" alt="شعار دليلك" width="44" height="44"><span>دليلك</span></a>
-    <nav class="scroll" aria-label="القائمة">
+    <nav class="scroll" id="mainNav" aria-label="القائمة">
       <a href="#home" data-n="home">الرئيسية</a>
       <a href="#videos" data-n="videos">الفيديوهات</a>
       <a href="#course" data-n="course">الكورس</a>
@@ -149,7 +162,7 @@ footer nav{flex:none;justify-content:flex-start}
 
 <main>
 <section data-view="home">
-  <div class="hero band">
+  <div class="hero band" data-sec="hero">
     <div class="wrap">
       <img class="logo" src="logo.png" alt="شعار دليلك" width="132" height="132">
       <h1 id="heroTitle">تعلّم المونتاج الاحترافي بأبسط طريقة</h1>
@@ -167,21 +180,21 @@ footer nav{flex:none;justify-content:flex-start}
     </div>
   </div>
 
-  <div class="band">
+  <div class="band" data-sec="popular">
     <div class="wrap">
       <div class="sec-h"><h2>الأكثر مشاهدة</h2><a class="lnk" href="#videos">كل الدروس ←</a></div>
       <div class="grid" id="popular"></div>
     </div>
   </div>
 
-  <div class="band" style="padding-top:0">
+  <div class="band" data-sec="topics">
     <div class="wrap">
       <div class="sec-h"><h2>ماذا تريد أن تتعلّم؟</h2></div>
       <div class="topics" id="topics"></div>
     </div>
   </div>
 
-  <div class="course band">
+  <div class="course band" data-sec="course">
     <div class="wrap">
       <div>
         <p class="kick">قريبا · مجانا</p>
@@ -193,7 +206,7 @@ footer nav{flex:none;justify-content:flex-start}
     </div>
   </div>
 
-  <div class="news band">
+  <div class="news band" data-sec="news">
     <div class="wrap">
       <div>
         <h2>كل درس جديد يصلك على إيميلك</h2>
@@ -270,6 +283,8 @@ footer nav{flex:none;justify-content:flex-start}
   </div>
 </section>
 
+<section data-view="page" class="pg" id="pageView"></section>
+
 </main>
 
 <footer class="band" style="padding-block:40px">
@@ -295,18 +310,24 @@ const $ = id => document.getElementById(id);
 /* ====== اللغة ====== */
 let lang = "ar";
 try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch (e) {}
-const L = (ar, en) => lang === "en" ? en : ar;
+const L = (ar, en) => lang === "en" ? (en || ar) : ar;
 
-const CATS_I18N = {
-  capcut:{ar:["كابكات","الحاسوب والهاتف، من الصفر للاحتراف"], en:["CapCut","PC and phone, from zero to pro"], cls:"c-capcut"},
-  phone:{ar:["تطبيقات الهاتف","VN وبدائل مجانية للمونتاج من الهاتف"], en:["Phone apps","VN and free apps for editing on your phone"], cls:"c-phone"},
-  ai:{ar:["الذكاء الاصطناعي","أدوات تصنع معك الفيديو من الفكرة إلى النهاية"], en:["AI tools","Tools that build the video with you, from idea to export"], cls:"c-ai"},
-  tips:{ar:["نصائح المونتاج","كيف تبدأ، وكيف تجعل الفيديو ممتعا"], en:["Editing tips","How to start, and how to keep viewers watching"], cls:"c-tips"},
-  tools:{ar:["أدوات أخرى مفيدة","الصوت والتصميم والصور المصغرة، ببرامج مجانية"], en:["Other useful tools","Audio, design and thumbnails, with free apps"], cls:"c-tools"}
-};
+/* الأقسام الافتراضية، وتُستبدل بما في content.json (لوحة التحكم) */
+let CATLIST = [
+  {key:"capcut", ar:"كابكات", en:"CapCut", descAr:"الحاسوب والهاتف، من الصفر للاحتراف", descEn:"PC and phone, from zero to pro", color:"#3a3a2a"},
+  {key:"phone", ar:"تطبيقات الهاتف", en:"Phone apps", descAr:"VN وبدائل مجانية للمونتاج من الهاتف", descEn:"VN and free apps for editing on your phone", color:"#2e2550"},
+  {key:"ai", ar:"الذكاء الاصطناعي", en:"AI tools", descAr:"أدوات تصنع معك الفيديو من الفكرة إلى النهاية", descEn:"Tools that build the video with you, from idea to export", color:"#1f5a5b"},
+  {key:"tips", ar:"نصائح المونتاج", en:"Editing tips", descAr:"كيف تبدأ، وكيف تجعل الفيديو ممتعا", descEn:"How to start, and how to keep viewers watching", color:"#4a3d10"},
+  {key:"tools", ar:"أدوات أخرى مفيدة", en:"Other useful tools", descAr:"الصوت والتصميم والصور المصغرة، ببرامج مجانية", descEn:"Audio, design and thumbnails, with free apps", color:"#123a52"}
+];
 const CATS = {};
-const setCats = () => { for (const [k, c] of Object.entries(CATS_I18N)) CATS[k] = {name: c[lang][0], desc: c[lang][1], cls: c.cls}; };
+const hex = (c, d) => /^#[0-9a-f]{6}$/i.test(c || "") ? c : d;
+const setCats = () => {
+  for (const k of Object.keys(CATS)) delete CATS[k];
+  for (const c of CATLIST) CATS[c.key] = {name: L(c.ar, c.en), desc: L(c.descAr || "", c.descEn), color: hex(c.color, "")};
+};
 setCats();
+const firstCat = () => CATLIST[0].key;
 
 /* نصوص الصفحة الثابتة بالإنجليزية */
 const DICT = {
@@ -339,13 +360,13 @@ const DICT = {
   "روابط":"Links", "نسخ الإيميل":"Copy email", "يوتيوب":"YouTube", "إنستغرام":"Instagram",
   "للتعاون والإعلانات: dalilokchannel@gmail.com · © 2026 دليلك":"Collaborations and ads: dalilokchannel@gmail.com · © 2026 Dalilok"
 };
-/* نحفظ النصوص الثابتة قبل رسم المحتوى المتغير */
+/* نحفظ النصوص الثابتة قبل رسم المحتوى المتغير: [العقدة، الخاصية، عربي، إنجليزي، المفتاح] */
 const STATIC = [];
 {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (DICT[t]) STATIC.push([n, "nodeValue", n.nodeValue, n.nodeValue.replace(t, DICT[t])]); }
+  for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (DICT[t]) STATIC.push([n, "nodeValue", n.nodeValue, n.nodeValue.replace(t, DICT[t]), t]); }
   for (const el of document.querySelectorAll("[placeholder],[aria-label],[alt]"))
-    for (const a of ["placeholder", "aria-label", "alt"]) { const t = el.getAttribute(a); if (t && DICT[t]) STATIC.push([el, a, t, DICT[t]]); }
+    for (const a of ["placeholder", "aria-label", "alt"]) { const t = el.getAttribute(a); if (t && DICT[t]) STATIC.push([el, a, t, DICT[t], t]); }
 }
 const applyStatic = () => {
   for (const [n, a, ar, en] of STATIC) { const v = lang === "en" ? en : ar; a === "nodeValue" ? (n.nodeValue = v) : n.setAttribute(a, v); }
@@ -354,11 +375,14 @@ const applyStatic = () => {
   document.title = L("موقع قناة دليلك", "Dalilok, learn video editing");
   const b = $("langBtn"); b.textContent = L("EN", "عربي"); b.setAttribute("aria-label", L("English", "العربية"));
 };
-/* التصنيف يُحسب تلقائيا من كلمات العنوان */
-const catOf = t => /ذكاء|claude|higgsfield|\bai\b|veo|kling|شخصية/i.test(t) ? "ai"
-  : /كابكات|كاب كات|capcut|انتقال|transition/i.test(t) ? "capcut"
-  : /هاتف|الموبايل|\bvn\b|alight|inshot/i.test(t) ? "phone"
-  : /صوت|audio|كانفا|canva|صورة مصغرة|thumbnail|أداة|برنامج مجاني/i.test(t) ? "tools" : "tips";
+/* التصنيف التلقائي من كلمات العنوان */
+const catOf = t => {
+  const k = /ذكاء|claude|higgsfield|\bai\b|veo|kling|شخصية/i.test(t) ? "ai"
+    : /كابكات|كاب كات|capcut|انتقال|transition/i.test(t) ? "capcut"
+    : /هاتف|الموبايل|\bvn\b|alight|inshot/i.test(t) ? "phone"
+    : /صوت|audio|كانفا|canva|صورة مصغرة|thumbnail|أداة|برنامج مجاني/i.test(t) ? "tools" : "tips";
+  return CATS[k] ? k : firstCat();
+};
 
 const EPISODES_I18N = {
   ar: ["التعرّف على كابكات للحاسوب وتنظيم المشروع", "القص والإيقاع: أساس أي مونتاج احترافي", "النصوص المتحركة والترجمة التلقائية", "الانتقالات والتأثيرات وتصحيح الألوان", "الصوت والموسيقى والتصدير بأفضل جودة"],
@@ -366,12 +390,17 @@ const EPISODES_I18N = {
 };
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+/* روابط آمنة فقط: http(s) أو mailto أو # أو ملف داخل الموقع */
+const safeUrl = u => { u = String(u || "").trim(); return /^(https?:\/\/|mailto:|#)/i.test(u) || (/^[\w\-./]+$/.test(u) && !u.startsWith("//")) ? u : ""; };
+const ext = u => /^https?:\/\//i.test(u) ? ` target="_blank" rel="noopener"` : "";
+const ytId = u => (/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/.exec(u || "") || /^([\w-]{11})$/.exec(String(u || "").trim()) || [])[1] || "";
 const chUrl = "https://www.youtube.com/channel/" + CHANNEL_ID;
 const num = n => n >= 1e6 ? +(n / 1e6).toFixed(1) + L(" مليون", "M") : n >= 1e5 ? Math.round(n / 1000) + L(" ألف", "K") : n >= 1000 ? +(n / 1000).toFixed(1) + L(" ألف", "K") : String(n);
 const urlOf = x => x.id ? "https://www.youtube.com/watch?v=" + x.id : chUrl + "/search?query=" + encodeURIComponent(x.t);
 const isLive = !/claude|anthropic/.test(location.hostname);
+const tx = (o, f) => (lang === "en" && o?.en?.[f]) || o?.ar?.[f] || "";
 
-const thumb = x => `<div class="th ${CATS[x.c].cls}"><i>${esc(x.w || CATS[x.c].name)}</i>${x.id && isLive ? `<img src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}${x.d ? `<span class="d">${esc(x.d)}</span>` : ""}</div>`;
+const thumb = x => { const c = CATS[x.c] || {}; return `<div class="th"${c.color ? ` style="--g:${c.color}"` : ""}><i>${esc(x.w || c.name)}</i>${x.id && isLive ? `<img src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}${x.d ? `<span class="d">${esc(x.d)}</span>` : ""}</div>`; };
 const card = x => `<a class="v" href="${esc(urlOf(x))}">${thumb(x)}<h3 dir="rtl" lang="ar">${esc(x.t)}</h3><div class="m">${esc(CATS[x.c].name)}${x.v ? " · " + num(x.v) + L(" مشاهدة", " views") : ""}</div></a>`;
 
 let VIDEOS = [];
@@ -379,43 +408,112 @@ let cat = "all";
 
 const drawLib = () => {
   const q = $("q").value.trim().toLowerCase();
-  const rows = VIDEOS.filter(x => (cat === "all" || x.c === cat) && (!q || x.t.toLowerCase().includes(q) || CATS[x.c].name.includes(q)));
+  if (cat !== "all" && !CATS[cat]) cat = "all";
+  const rows = VIDEOS.filter(x => (cat === "all" || x.c === cat) && (!q || x.t.toLowerCase().includes(q) || CATS[x.c].name.toLowerCase().includes(q)));
   $("lib").innerHTML = rows.length ? rows.map(card).join("") : `<div class="empty">${L("لا يوجد درس بهذا الاسم بعد. جرّب كلمة أخرى.", "No lesson matches that yet. Try another word.")}</div>`;
   document.querySelectorAll(".chip").forEach(b => b.classList.toggle("on", b.dataset.k === cat));
 };
 
+/* ====== ما يأتي من لوحة التحكم (content.json) ====== */
 let DATA = {};
 let EPI = [];
 let EMAIL = "dalilokchannel@gmail.com";
-/* النصوص التي تُعدَّل من لوحة التحكم (content.json) */
-const setPair = (id, ar, en) => {
-  const el = $(id); if (!el || !ar) return;
-  for (const s of STATIC) if (s[1] === "nodeValue" && s[0].parentNode === el) { s[2] = ar; s[3] = en || s[3]; return; }
-  STATIC.push([el.firstChild || el.appendChild(document.createTextNode("")), "nodeValue", ar, en || ar]);
+let IDMAP = {};
+let NAV = [{to:"#home", ar:"الرئيسية", en:"Home"}, {to:"#videos", ar:"الفيديوهات", en:"Videos"}, {to:"#course", ar:"الكورس", en:"Course"}];
+let HOME = ["hero", "popular", "topics", "course", "news"].map(id => ({id, show: true}));
+let PAGES = [];
+const FOOT = "للتعاون والإعلانات: dalilokchannel@gmail.com · © 2026 دليلك";
+
+const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const applyTheme = t => {
+  if (!t) return;
+  const r = document.documentElement.style, acc = hex(t.accent, ""), bg = hex(t.bg, ""), glow = hex(t.glow, "");
+  if (acc) { r.setProperty("--yel", acc); r.setProperty("--on", lum(acc) > .4 ? "#0b0d0d" : "#ffffff"); }
+  if (glow) r.setProperty("--teal", glow);
+  if (bg && bg.toLowerCase() !== "#0b0d0d") {
+    const light = lum(bg) > .45, mix = (p) => `color-mix(in srgb,${bg},${light ? "#000" : "#fff"} ${p}%)`;
+    r.setProperty("--bg", bg); r.setProperty("--s1", mix(4)); r.setProperty("--s2", mix(8)); r.setProperty("--line", mix(14));
+    if (light) { r.setProperty("--ink", "#14191a"); r.setProperty("--ink2", "#2c3434"); r.setProperty("--mut", "#56605f"); r.colorScheme = "light"; }
+  }
 };
 const applyContent = c => {
   if (!c) return;
-  const t = (k) => c[k] || {};
-  setPair("heroTitle", t("heroTitle").ar, t("heroTitle").en);
-  setPair("heroLead", t("heroLead").ar, t("heroLead").en);
-  setPair("courseTitleHome", t("courseTitle").ar, t("courseTitle").en);
-  setPair("courseTitle", t("courseTitle").ar, t("courseTitle").en);
-  setPair("courseLeadHome", t("courseLead").ar, t("courseLead").en);
-  setPair("courseLead", t("courseLead").ar, t("courseLead").en);
-  if (Array.isArray(c.episodes) && c.episodes.length) EPI = c.episodes;
-  if (c.email) {
-    EMAIL = c.email;
-    $("mailLink").textContent = EMAIL;
-    $("mailLink").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL);
-    setPair("footNote", "للتعاون والإعلانات: " + EMAIL + " · © 2026 دليلك", "Collaborations and ads: " + EMAIL + " · © 2026 Dalilok");
-  }
-  if (c.instagram) $("igLink").href = c.instagram;
+  if (Array.isArray(c.categories) && c.categories.filter(x => x && x.key && x.ar).length) { CATLIST = c.categories.filter(x => x && x.key && x.ar); setCats(); }
+  const T = {...(c.texts || {})};
+  /* النسخة الأولى من content.json كانت تحفظ هذه الحقول بأسماء خاصة */
+  const OLD = {heroTitle:"تعلّم المونتاج الاحترافي بأبسط طريقة", heroLead:"هنا تجد كل ما تحتاجه لتتعلّم المونتاج حتى لو كنت مبتدئا.", courseTitle:"كابكات للحاسوب من الصفر إلى الاحتراف", courseLead:"من فتح البرنامج لأول مرة إلى تصدير فيديو احترافي. كل حلقة تبني على التي قبلها، ومعها ملف مشروع جاهز للتطبيق."};
+  for (const [f, k] of Object.entries(OLD)) if (c[f] && c[f].ar && !T[k]) T[k] = c[f];
+  for (const s of STATIC) { const o = T[s[4]]; if (o && o.ar) { s[2] = o.ar; s[3] = o.en || o.ar; } }
+  if (Array.isArray(c.episodes)) EPI = c.episodes;
+  if (Array.isArray(c.nav)) NAV = c.nav;
+  if (Array.isArray(c.home) && c.home.length) HOME = c.home;
+  if (Array.isArray(c.pages)) PAGES = c.pages;
+  applyTheme(c.theme);
+  if (c.email) EMAIL = c.email;
+  $("mailLink").textContent = EMAIL;
+  $("mailLink").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL);
+  const y = new Date().getFullYear();
+  for (const s of STATIC) if (s[4] === FOOT) { s[2] = `للتعاون والإعلانات: ${EMAIL} · © ${y} دليلك`; s[3] = `Collaborations and ads: ${EMAIL} · © ${y} Dalilok`; }
+  if (safeUrl(c.instagram)) $("igLink").href = safeUrl(c.instagram);
 };
-const render = data => { DATA = data; VIDEOS = (data.videos || []).map(x => ({...x, c: CATS[x.c] ? x.c : catOf(x.t)})); paint(); };
+/* أقسام الفيديوهات من categories.json: اسم القسم بالعربية ← مفتاحه */
+const applyCatFile = f => {
+  const byName = Object.fromEntries(CATLIST.map(c => [String(c.ar).trim(), c.key]));
+  IDMAP = {};
+  for (const e of (f && f["الفيديوهات"]) || []) { const k = byName[String(e["القسم"] || "").trim()]; if (k && e.id) IDMAP[e.id] = k; }
+};
+
+/* ترتيب أقسام الصفحة الرئيسية وإخفاؤها، والأقسام التي تضيفها أنت */
+const homeEl = document.querySelector('[data-view="home"]');
+const BUILT = {};
+homeEl.querySelectorAll("[data-sec]").forEach(el => BUILT[el.dataset.sec] = el);
+const drawHome = () => {
+  homeEl.querySelectorAll(".cs").forEach(el => el.remove());
+  const seen = new Set();
+  for (const h of HOME) {
+    if (BUILT[h.id]) { BUILT[h.id].hidden = h.show === false; homeEl.appendChild(BUILT[h.id]); seen.add(h.id); continue; }
+    if (h.type !== "custom" || h.show === false) continue;
+    const img = safeUrl(h.img), link = safeUrl(h.link), btn = tx(h, "btn"), title = tx(h, "title"), text = tx(h, "text");
+    const d = document.createElement("div");
+    d.className = "band cs" + (img ? "" : " noimg");
+    d.innerHTML = `<div class="wrap"><div>${title ? `<h2>${esc(title)}</h2>` : ""}${text ? `<p>${esc(text)}</p>` : ""}${btn && link ? `<a class="btn y" href="${esc(link)}"${ext(link)}>${esc(btn)}</a>` : ""}</div>${img ? `<img src="${esc(img)}" alt="${esc(title)}" loading="lazy">` : ""}</div>`;
+    homeEl.appendChild(d);
+  }
+  for (const [id, el] of Object.entries(BUILT)) if (!seen.has(id)) { el.hidden = false; homeEl.appendChild(el); }
+};
+const drawNav = () => {
+  $("mainNav").innerHTML = NAV.filter(n => n && safeUrl(n.to) && n.show !== false).map(n => {
+    const to = safeUrl(n.to);
+    return `<a href="${esc(to)}" data-n="${esc(to.startsWith("#") ? to.slice(1) : "")}"${ext(to)}>${esc(L(n.ar, n.en))}</a>`;
+  }).join("");
+  markNav();
+};
+/* الصفحات التي تضيفها من لوحة التحكم، ورابطها #p-اسم-الصفحة */
+const drawPage = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h.startsWith("p-")) return;
+  const p = PAGES.find(x => x && x.slug === h.slice(2));
+  if (!p) { $("pageView").innerHTML = `<div class="band pagehead"><div class="wrap"><h1>${L("الصفحة غير موجودة", "Page not found")}</h1><a class="lnk" href="#home">${L("الرئيسية ←", "Home →")}</a></div></div>`; return; }
+  const blocks = (p.blocks || []).map(b => {
+    const t = L(b.ar, b.en), u = safeUrl(b.url);
+    if (b.type === "heading") return t ? `<h2>${esc(t)}</h2>` : "";
+    if (b.type === "text") return t ? `<p>${esc(t)}</p>` : "";
+    if (b.type === "image") return u ? `<img src="${esc(u)}" alt="${esc(t)}" loading="lazy">` : "";
+    if (b.type === "button") return u && t ? `<p><a class="btn y" href="${esc(u)}"${ext(u)}>${esc(t)}</a></p>` : "";
+    if (b.type === "video") { const id = ytId(b.url); return !id ? "" : isLive ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(t)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : `<p><a class="lnk" href="https://www.youtube.com/watch?v=${id}">${esc(t || L("شاهد الفيديو", "Watch the video"))} ←</a></p>`; }
+    return "";
+  }).join("");
+  $("pageView").innerHTML = `<div class="band pagehead"><div class="wrap"><div class="blocks"><h1>${esc(tx(p, "title"))}</h1>${blocks}</div></div></div>`;
+};
+
+const render = data => { DATA = data; VIDEOS = (data.videos || []).map(x => ({...x, c: IDMAP[x.id] || (CATS[x.c] ? x.c : catOf(x.t))})); paint(); };
 const paint = () => {
   const data = DATA;
   applyStatic();
   paintStatic();
+  drawNav();
+  drawHome();
+  drawPage();
   if (data.subscribers) $("subs").textContent = num(data.subscribers);
   $("vcount").textContent = VIDEOS.length; // الفيديوهات الطويلة فقط
 
@@ -431,19 +529,19 @@ const paint = () => {
   }
   $("popular").innerHTML = [...VIDEOS].filter(x => x.v).sort((a, b) => b.v - a.v).slice(0, 4).map(card).join("");
   $("topics").innerHTML = Object.entries(CATS).map(([k, c]) =>
-    `<a class="tp" href="#videos" data-cat="${k}"><div><b>${esc(c.name)}</b><br><span>${esc(c.desc)}</span></div><em>${L("شاهد الدروس ←", "Watch lessons →")}</em></a>`).join("");
+    `<a class="tp" href="#videos" data-cat="${esc(k)}"><div><b>${esc(c.name)}</b><br><span>${esc(c.desc)}</span></div><em>${L("شاهد الدروس ←", "Watch lessons →")}</em></a>`).join("");
   drawLib();
 };
 
-const ep = (t, i) => { const e = EPI[i] || {}; return `<li><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(t)}</span>${e.link ? `<a class="lnk" href="${esc(e.link)}">${L("شاهد ←", "Watch →")}</a>` : `<em>${L("قريبا", "Soon")}</em>`}</li>`; };
+const ep = (t, i) => { const e = EPI[i] || {}, u = safeUrl(e.link); return `<li><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(t)}</span>${u ? `<a class="lnk" href="${esc(u)}">${L("شاهد ←", "Watch →")}</a>` : `<em>${L("قريبا", "Soon")}</em>`}</li>`; };
 const paintStatic = () => {
-  const E = EPI.length ? EPI.map((e, i) => (lang === "en" ? e.en : e.ar) || e.ar || EPISODES_I18N[lang][i] || "") : EPISODES_I18N[lang];
+  const E = EPI.length ? EPI.map((e, i) => L(e.ar, e.en) || "") : EPISODES_I18N[lang];
   $("epsHome").innerHTML = E.slice(0, 3).map(ep).join("");
   $("epsFull").innerHTML = E.map(ep).join("");
   $("files").innerHTML = E.map((t, i) =>
     `<div class="offer"><h3 style="color:var(--ink)">${L("ملف مشروع الحلقة", "Episode project file")} ${i + 1}</h3><p class="mut small">${L("يُتاح مع نزول الحلقة", "Available when the episode is out")}</p></div>`).join("");
   $("chips").innerHTML = [["all", L("الكل", "All")], ...Object.entries(CATS).map(([k, c]) => [k, c.name])]
-    .map(([k, n]) => `<button class="chip" type="button" data-k="${k}">${esc(n)}</button>`).join("");
+    .map(([k, n]) => `<button class="chip" type="button" data-k="${esc(k)}">${esc(n)}</button>`).join("");
   document.querySelectorAll(".ok").forEach(o => o.textContent = "");
 };
 $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { cat = b.dataset.k; drawLib(); } });
@@ -451,12 +549,25 @@ $("q").addEventListener("input", drawLib);
 $("topics").addEventListener("click", e => { const a = e.target.closest("[data-cat]"); if (a) { cat = a.dataset.cat; drawLib(); } });
 addEventListener("claude:export", e => e.detail.setRows("#lib", VIDEOS.map(x => ({"العنوان": x.t, "التصنيف": CATS[x.c].name, "المدة": x.d, "المشاهدات": x.v || "", "الرابط": urlOf(x)}))));
 
-/* البيانات تُقرأ من data.json الذي يحدّثه GitHub كل يوم */
-fetch("content.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null).then(applyContent)
-  .then(() => fetch("data.json", {cache: "no-store"}))
-  .then(r => r.ok ? r.json() : Promise.reject())
-  .then(render)
-  .catch(() => { paint(); $("lib").innerHTML = `<div class="empty">${L("تعذّر تحميل الدروس.", "Could not load the lessons.")} <a class="lnk" href="${chUrl}/videos">${L("شاهدها على يوتيوب", "Watch them on YouTube")}</a></div>`; });
+/* المعاينة من لوحة التحكم: تعرض التغييرات قبل حفظها */
+let DRAFT = null;
+if (new URLSearchParams(location.search).has("preview")) {
+  try { DRAFT = JSON.parse(localStorage.getItem("dalilokDraft") || "null"); } catch (e) {}
+  if (DRAFT) {
+    const b = document.createElement("div"); b.className = "pvbar"; b.setAttribute("role", "status");
+    b.innerHTML = `<span>معاينة: هذه التغييرات لم تُحفظ بعد. الزوار لا يرونها.</span><a href="./">إغلاق المعاينة</a>`;
+    document.body.appendChild(b);
+  }
+}
+const get = f => fetch(f, {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
+/* البيانات: data.json يحدّثه GitHub كل يوم، و content.json و categories.json من لوحة التحكم */
+Promise.all([DRAFT ? DRAFT.content : get("content.json"), DRAFT ? DRAFT.cats : get("categories.json"), get("data.json")])
+  .then(([c, f, d]) => {
+    applyContent(c); applyCatFile(f);
+    if (d) { render(d); route(); return; }
+    paint(); route();
+    $("lib").innerHTML = `<div class="empty">${L("تعذّر تحميل الدروس.", "Could not load the lessons.")} <a class="lnk" href="${chUrl}/videos">${L("شاهدها على يوتيوب", "Watch them on YouTube")}</a></div>`;
+  });
 
 $("copyMail").addEventListener("click", () => {
   const b = $("copyMail"), done = () => { b.textContent = L("نُسخ ✓", "Copied ✓"); setTimeout(() => { b.textContent = L("نسخ الإيميل", "Copy email"); }, 2000); };
@@ -479,11 +590,14 @@ document.querySelectorAll(".news-form").forEach(f => f.addEventListener("submit"
 }));
 
 const views = ["home", "videos", "course"];
+let current = "home";
+const markNav = () => document.querySelectorAll("#mainNav a").forEach(a => a.classList.toggle("on", a.dataset.n === current || (current === "page" && a.dataset.n === decodeURIComponent(location.hash.slice(1)))));
 const route = () => {
-  const h = location.hash.slice(1);
-  const v = views.includes(h) ? h : (h === "notify" ? "course" : "home");
-  document.querySelectorAll("[data-view]").forEach(s => s.classList.toggle("show", s.dataset.view === v));
-  document.querySelectorAll("header nav a").forEach(a => a.classList.toggle("on", a.dataset.n === v));
+  const h = decodeURIComponent(location.hash.slice(1));
+  current = views.includes(h) ? h : h === "notify" ? "course" : h.startsWith("p-") ? "page" : "home";
+  if (current === "page") drawPage();
+  document.querySelectorAll("[data-view]").forEach(s => s.classList.toggle("show", s.dataset.view === current));
+  markNav();
   if (h !== "notify") scrollTo(0, 0);
 };
 addEventListener("hashchange", route);
