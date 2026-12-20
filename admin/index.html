@@ -33,12 +33,13 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 .tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
 .tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .tab.on{background:var(--yel);color:#0b0d0d;border-color:var(--yel)}
-.row{display:grid;grid-template-columns:120px minmax(0,1fr) 200px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,260px);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .row img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--s2)}
 .row .t{font-weight:500;line-height:1.5}
 .row .t small{display:block;color:var(--mut);font-weight:400}
+.cks{display:flex;flex-wrap:wrap;gap:6px 14px}.cks .chk{font-size:14px}
 .row.changed{background:linear-gradient(90deg,transparent,#fdc90012)}
-@media(max-width:640px){.row{grid-template-columns:96px minmax(0,1fr)}.row img{width:96px}.row select{grid-column:1/-1}}
+@media(max-width:640px){.row{grid-template-columns:96px minmax(0,1fr)}.row img{width:96px}.row .cks{grid-column:1/-1}}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 @media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
 .en{direction:ltr;text-align:left}
@@ -333,18 +334,18 @@ const urlField = (label, path) => `<label>${esc(label)}</label><div class="urlro
 /* ====== الفيديوهات ====== */
 const vids = () => {
   const info = Object.fromEntries((DATA?.videos || []).map(v => [v.id, v]));
-  return (CATFILE["الفيديوهات"] || []).filter(e => !DATA || info[e.id]).map(e => ({ e, info: info[e.id] || {} }));
+  return (CATFILE["الفيديوهات"] || []).filter(e => e.id && e.id in VK && (!DATA || info[e.id])).map(e => ({ e, info: info[e.id] || {} }));
 };
 const drawVids = () => {
   const cats = CONTENT.categories, qc = $("qc").value;
   $("qc").innerHTML = `<option value="">كل الأقسام</option>` + cats.map(c => `<option value="${esc(c.key)}"${c.key === qc ? " selected" : ""}>${esc(c.ar)}</option>`).join("");
   const q = $("q").value.trim();
-  const rows = vids().filter(({ e }) => (!q || String(e["العنوان"]).includes(q)) && (!qc || VK[e.id] === qc));
+  const rows = vids().filter(({ e }) => (!q || String(e["العنوان"]).includes(q)) && (!qc || VK[e.id].includes(qc)));
   $("vlist").innerHTML = rows.map(({ e, info }) => `
-    <div class="row${ORIG.vkObj[e.id] !== VK[e.id] ? " changed" : ""}">
+    <div class="row${JSON.stringify(ORIG.vkObj[e.id]) !== JSON.stringify(VK[e.id]) ? " changed" : ""}">
       <img src="https://i.ytimg.com/vi/${esc(e.id)}/mqdefault.jpg" alt="" loading="lazy">
       <div class="t">${esc(e["العنوان"])}<small>${esc(info.d || "")}${info.v ? " · " + info.v.toLocaleString("ar-MA") + " مشاهدة" : ""}</small></div>
-      <select data-vid="${esc(e.id)}" aria-label="قسم الفيديو">${cats.map(c => `<option value="${esc(c.key)}"${c.key === VK[e.id] ? " selected" : ""}>${esc(c.ar)}</option>`).join("")}</select>
+      <div class="cks" role="group" aria-label="أقسام الفيديو">${cats.map(c => `<label class="chk"><input type="checkbox" data-vid="${esc(e.id)}" value="${esc(c.key)}"${VK[e.id].includes(c.key) ? " checked" : ""}> ${esc(c.ar)}</label>`).join("")}</div>
     </div>`).join("") || `<p class="mut">لا يوجد فيديو بهذا البحث.</p>`;
 };
 
@@ -352,7 +353,7 @@ const drawVids = () => {
 const drawCats = () => {
   const L = CONTENT.categories, n = L.length;
   $("catList").innerHTML = L.map((c, i) => {
-    const count = vids().filter(({ e }) => VK[e.id] === c.key).length;
+    const count = vids().filter(({ e }) => VK[e.id].includes(c.key)).length;
     return `<div class="item"><div class="top"><b>${esc(c.ar || "قسم بلا اسم")} <span class="mut small">· ${count} فيديو</span></b>${moveBtns("categories", i, n)}<button class="ib del" type="button" data-act="askDelCat" data-i="${i}"${n < 2 ? " disabled" : ""}>حذف</button></div>
       ${PENDDEL === i ? `<div class="delbox"><label>أين تذهب فيديوهات هذا القسم؟</label><select id="moveTo">${L.filter((_, j) => j !== i).map(x => `<option value="${esc(x.key)}">${esc(x.ar)}</option>`).join("")}</select><div class="adds"><button class="ib del" type="button" data-act="delCat" data-i="${i}">تأكيد الحذف</button><button class="ib" type="button" data-act="cancelDel">إلغاء</button></div></div>` : ""}
       ${pairF("اسم القسم", `categories.${i}.ar`, `categories.${i}.en`)}
@@ -454,7 +455,13 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target;
-  if (t.dataset.vid) { VK[t.dataset.vid] = t.value; drawVids(); dirty(); }
+  if (t.dataset.vid) {
+    const L = VK[t.dataset.vid], k = t.value;
+    if (t.checked) { if (!L.includes(k)) L.push(k); L.sort((a, b) => CONTENT.categories.findIndex(c => c.key === a) - CONTENT.categories.findIndex(c => c.key === b)); }
+    else if (L.length > 1) L.splice(L.indexOf(k), 1);
+    else { t.checked = true; return msg("كل فيديو يحتاج قسما واحدا على الأقل.", "err"); }
+    drawVids(); dirty();
+  }
   else if (t.id === "qc") drawVids();
   else if (t.dataset.bind && /\.(ar)$/.test(t.dataset.bind) && /^(categories|home|nav|pages)\./.test(t.dataset.bind)) { redraw(t.dataset.bind.split(".")[0]); }
   else if (t.dataset.upload) upload(t);
@@ -471,7 +478,7 @@ document.addEventListener("click", e => {
   else if (act === "cancelDel") { PENDDEL = -1; drawCats(); }
   else if (act === "delCat") {
     const c = CONTENT.categories[i], to = CONTENT.categories.find(x => x.key === $("moveTo").value);
-    for (const id of Object.keys(VK)) if (VK[id] === c.key) VK[id] = to.key;
+    for (const id of Object.keys(VK)) if (VK[id].includes(c.key)) { VK[id] = VK[id].filter(k => k !== c.key); if (!VK[id].includes(to.key)) VK[id].push(to.key); }
     DELMOVE[c.key] = to.key; CONTENT.categories.splice(i, 1); PENDDEL = -1; drawCats(); drawVids();
   }
   else if (act === "addCat") { CONTENT.categories.push({ key: "c" + Date.now().toString(36), ar: "قسم جديد " + (CONTENT.categories.length + 1), en: "", descAr: "", descEn: "", color: "#2a2f30" }); drawCats(); drawVids(); }
@@ -526,9 +533,12 @@ const uploadLogo = async input => {
 };
 
 /* ====== الحفظ ====== */
+/* اسم واحد يُحفظ كنص، وأكثر من قسم يُحفظ كقائمة */
+const namesOut = (keys, nameOf, C) => { const n = [...new Set(keys.map(k => nameOf[k]).filter(Boolean))]; return n.length > 1 ? n : n[0] || C.categories[0].ar; };
+const toList = v => (Array.isArray(v) ? v : [v]).map(n => String(n || "").trim()).filter(Boolean);
 const catFileOut = C => {
   const nameOf = Object.fromEntries(C.categories.map(c => [c.key, c.ar]));
-  return { ...clone(CATFILE), "الفيديوهات": (CATFILE["الفيديوهات"] || []).map(e => ({ ...e, "القسم": nameOf[VK[e.id]] || C.categories[0].ar })) };
+  return { ...clone(CATFILE), "الفيديوهات": (CATFILE["الفيديوهات"] || []).map(e => ({ ...e, "القسم": e.id in VK ? namesOut(VK[e.id], nameOf, C) : e["القسم"] })) };
 };
 const cleanContent = () => {
   const C = clone(CONTENT);
@@ -550,14 +560,14 @@ $("save").addEventListener("click", async () => {
   $("save").disabled = true; msg("جارٍ الحفظ...");
   const C = cleanContent();
   const nameOf = Object.fromEntries(C.categories.map(c => [c.key, c.ar]));
-  const want = Object.fromEntries(Object.entries(VK).map(([id, k]) => [id, nameOf[k] || C.categories[0].ar]));
+  const want = Object.fromEntries(Object.entries(VK).map(([id, ks]) => [id, namesOut(ks, nameOf, C)]));
   const origKey = Object.fromEntries(ORIGCATS.map(c => [String(c.ar).trim(), c.key]));
   const merge = fresh => {
     fresh["الفيديوهات"] = Array.isArray(fresh["الفيديوهات"]) ? fresh["الفيديوهات"] : [];
     for (const e of fresh["الفيديوهات"]) {
       if (want[e.id] != null) { e["القسم"] = want[e.id]; continue; }
-      const k = origKey[String(e["القسم"] || "").trim()];
-      e["القسم"] = nameOf[k] || nameOf[DELMOVE[k]] || (Object.values(nameOf).includes(e["القسم"]) ? e["القسم"] : C.categories[0].ar);
+      const ks = toList(e["القسم"]).map(n => { const k = origKey[n]; return nameOf[k] ? k : DELMOVE[k] || Object.keys(nameOf).find(x => nameOf[x] === n); }).filter(Boolean);
+      e["القسم"] = namesOut(ks, nameOf, C);
     }
     fresh["الأقسام المتاحة"] = C.categories.map(c => c.ar);
     return fresh;
@@ -599,8 +609,8 @@ const restore = async (sha, when) => {
     CONTENT = normalize(await readJSON("content.json", sha));
     let old = null; try { old = await readJSON("categories.json", sha); } catch (e) {}
     const keyOf = Object.fromEntries(CONTENT.categories.map(c => [String(c.ar).trim(), c.key])), keys = new Set(Object.values(keyOf));
-    for (const e of old?.["الفيديوهات"] || []) { const k = keyOf[String(e["القسم"] || "").trim()]; if (k && e.id in VK) VK[e.id] = k; }
-    for (const id of Object.keys(VK)) if (!keys.has(VK[id])) VK[id] = CONTENT.categories[0].key;
+    for (const e of old?.["الفيديوهات"] || []) { const ks = toList(e["القسم"]).map(n => keyOf[n]).filter(Boolean); if (ks.length && e.id in VK) VK[e.id] = [...new Set(ks)]; }
+    for (const id of Object.keys(VK)) { VK[id] = VK[id].filter(k => keys.has(k)); if (!VK[id].length) VK[id] = [CONTENT.categories[0].key]; }
     DELMOVE = {}; PENDDEL = -1; drawAll();
     msg(`حمّلت نسخة ${when}. راجعها بزر معاينة، ثم اضغط حفظ لتطبيقها.`);
   } catch (e) { msg(errText(e), "err"); }
@@ -627,7 +637,7 @@ const load = async quiet => {
   if (!Array.isArray(CATFILE["الفيديوهات"])) CATFILE["الفيديوهات"] = [];
   ORIGCATS = clone(CONTENT.categories); DELMOVE = {}; PENDDEL = -1;
   const keyOf = Object.fromEntries(CONTENT.categories.map(c => [String(c.ar).trim(), c.key]));
-  VK = Object.fromEntries(CATFILE["الفيديوهات"].filter(e => e.id).map(e => [e.id, keyOf[String(e["القسم"] || "").trim()] || CONTENT.categories[0].key]));
+  VK = Object.fromEntries(CATFILE["الفيديوهات"].filter(e => e.id).map(e => { const ks = [...new Set(toList(e["القسم"]).map(n => keyOf[n]).filter(Boolean))]; return [e.id, ks.length ? ks : [CONTENT.categories[0].key]]; }));
   ORIG = { content: JSON.stringify(CONTENT), vk: JSON.stringify(VK), vkObj: clone(VK) };
   drawAll();
   if (!quiet) msg("لا توجد تغييرات.");
