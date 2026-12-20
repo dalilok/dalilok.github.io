@@ -47,12 +47,23 @@ for (let i = 0; i < ids.length; i += 50) {
 videos.sort((a, b) => b.p.localeCompare(a.p));
 
 // الأقسام: تُقرأ من categories.json الذي تعدّله أنت. الفيديو الجديد يأخذ قسما تلقائيا ويُضاف إلى الملف.
-const NAMES = { "كابكات": "capcut", "تطبيقات الهاتف": "phone", "الذكاء الاصطناعي": "ai", "نصائح المونتاج": "tips", "أدوات أخرى مفيدة": "tools" };
-const KEY_NAME = Object.fromEntries(Object.entries(NAMES).map(([n, k]) => [k, n]));
-const auto = t => /ذكاء|claude|higgsfield|\bai\b|veo|kling|شخصية/i.test(t) ? "ai"
+// قائمة الأقسام تأتي من content.json (تعدّلها من لوحة التحكم)
+let CATLIST = [
+  { key: "capcut", ar: "كابكات" }, { key: "phone", ar: "تطبيقات الهاتف" }, { key: "ai", ar: "الذكاء الاصطناعي" },
+  { key: "tips", ar: "نصائح المونتاج" }, { key: "tools", ar: "أدوات أخرى مفيدة" }
+];
+try {
+  const c = JSON.parse(await readFile("content.json", "utf8"));
+  if (Array.isArray(c.categories) && c.categories.length) CATLIST = c.categories.filter(x => x.key && x.ar);
+} catch { console.log("content.json غير موجود، سأستعمل الأقسام الافتراضية"); }
+const NAMES = Object.fromEntries(CATLIST.map(c => [String(c.ar).trim(), c.key]));
+const KEYS = new Set(CATLIST.map(c => c.key));
+const KEY_NAME = Object.fromEntries(CATLIST.map(c => [c.key, String(c.ar).trim()]));
+const rule = t => /ذكاء|claude|higgsfield|\bai\b|veo|kling|شخصية/i.test(t) ? "ai"
   : /كابكات|كاب كات|capcut|انتقال|transition/i.test(t) ? "capcut"
   : /هاتف|الموبايل|\bvn\b|alight|inshot/i.test(t) ? "phone"
   : /صوت|audio|كانفا|canva|صورة مصغرة|thumbnail|أداة|برنامج مجاني/i.test(t) ? "tools" : "tips";
+const auto = t => { const k = rule(t); return KEYS.has(k) ? k : CATLIST[0].key; };
 let cats = { "الفيديوهات": [] };
 try { cats = JSON.parse(await readFile("categories.json", "utf8")); } catch { console.log("categories.json غير موجود أو فيه خطأ، سأستعمل التصنيف التلقائي"); }
 if (!Array.isArray(cats["الفيديوهات"])) cats["الفيديوهات"] = [];
@@ -65,6 +76,7 @@ for (const v of videos) {
   v.c = NAMES[name] || auto(v.t);
   if (!NAMES[name]) console.log(`قسم غير معروف "${name}" للفيديو ${v.id}، استعملت التصنيف التلقائي`);
 }
+cats["الأقسام المتاحة"] = CATLIST.map(c => String(c.ar).trim());
 await writeFile("categories.json", JSON.stringify(cats, null, 1) + "\n");
 
 const data = {
