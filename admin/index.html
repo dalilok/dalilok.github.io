@@ -51,6 +51,29 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 .steps{padding-inline-start:20px;color:var(--mut)}
 .filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .filter input{flex:1 1 220px;width:auto}.filter select{flex:0 1 220px;width:auto}
+.item{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.item .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item .top b{flex:1;font-weight:600}
+.ib{min-height:40px;min-width:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.ib:hover{border-color:var(--yel)}
+.ib.del{color:var(--red)}
+.ib:disabled{opacity:.35;cursor:default}
+.chk{display:inline-flex;gap:8px;align-items:center;font-weight:500;margin:0}
+.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--yel)}
+.adds{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.urlrow{display:flex;gap:8px}.urlrow input{flex:1}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw{border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;text-align:start;font:600 14px "IBM Plex Sans Arabic",sans-serif;color:#fff}
+.sw.on{border-color:var(--yel)}
+.sw i{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;margin-inline-end:6px}
+input[type=color]{padding:4px;height:46px;cursor:pointer}
+.colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.colors{grid-template-columns:minmax(0,1fr)}}
+.hist{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.hist small{display:block;color:var(--mut)}
+.note{border-inline-start:3px solid var(--yel);padding:4px 12px;color:var(--mut);font-size:14px;margin:8px 0}
+.delbox{margin-top:10px;padding:12px;border-radius:10px;background:var(--s1);border:1px solid var(--red)}
+.trow{padding:10px 0;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -77,47 +100,97 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
   <!-- اللوحة -->
   <section id="panel" class="hide">
     <div class="tabs" role="tablist">
-      <button class="tab on" type="button" data-t="vids">أقسام الفيديوهات</button>
-      <button class="tab" type="button" data-t="texts">نصوص الموقع</button>
+      <button class="tab on" type="button" data-t="vids">الفيديوهات</button>
+      <button class="tab" type="button" data-t="cats">الأقسام</button>
+      <button class="tab" type="button" data-t="home">الصفحة الرئيسية</button>
+      <button class="tab" type="button" data-t="pages">القائمة والصفحات</button>
+      <button class="tab" type="button" data-t="texts">كل النصوص</button>
       <button class="tab" type="button" data-t="course">الكورس</button>
+      <button class="tab" type="button" data-t="theme">الألوان واللوغو</button>
       <button class="tab" type="button" data-t="contact">التواصل</button>
+      <button class="tab" type="button" data-t="hist">السجل</button>
     </div>
 
     <div data-p="vids">
       <div class="card">
-        <h2>أقسام الفيديوهات</h2>
-        <p class="mut small">اختر القسم المناسب لكل فيديو، ثم اضغط "حفظ". الفيديوهات الجديدة تظهر هنا وحدها.</p>
+        <h2>قسم كل فيديو</h2>
+        <p class="mut small">اختر القسم المناسب لكل فيديو. الفيديوهات الجديدة تظهر هنا وحدها كل يوم.</p>
         <div class="filter">
           <input id="q" type="search" placeholder="ابحث عن فيديو" aria-label="ابحث عن فيديو">
-          <select id="qc" aria-label="عرض قسم"><option value="">كل الأقسام</option></select>
+          <select id="qc" aria-label="عرض قسم"></select>
         </div>
         <div id="vlist"></div>
       </div>
     </div>
 
+    <div data-p="cats" class="hide">
+      <div class="card">
+        <h2>أقسام الفيديوهات</h2>
+        <p class="mut small">تظهر في مكتبة الدروس وفي "ماذا تريد أن تتعلّم؟" بهذا الترتيب. اللون هو لون خلفية الفيديو قبل ظهور صورته.</p>
+        <div id="catList"></div>
+        <div class="adds"><button class="ib" type="button" data-act="addCat">+ قسم جديد</button></div>
+      </div>
+    </div>
+
+    <div data-p="home" class="hide">
+      <div class="card">
+        <h2>أقسام الصفحة الرئيسية</h2>
+        <p class="mut small">رتّبها بالأسهم، أو أخفِ ما لا تريده، أو أضف قسما جديدا بعنوان ونص وصورة وزر.</p>
+        <div id="homeList"></div>
+        <div class="adds"><button class="ib" type="button" data-act="addHome">+ قسم جديد في الرئيسية</button></div>
+      </div>
+    </div>
+
+    <div data-p="pages" class="hide">
+      <div class="card">
+        <h2>القائمة في أعلى الموقع</h2>
+        <p class="mut small">الرابط يمكن أن يكون صفحة من الموقع (اختر من الاقتراحات) أو رابطا خارجيا يبدأ بـ https://</p>
+        <div id="navList"></div>
+        <datalist id="navTargets"></datalist>
+        <div class="adds"><button class="ib" type="button" data-act="addNav">+ رابط في القائمة</button></div>
+      </div>
+      <div class="card">
+        <h2>صفحاتك</h2>
+        <p class="mut small">صفحات بسيطة تضيفها بنفسك: عناوين، نصوص، صور، أزرار، وفيديوهات يوتيوب.</p>
+        <div id="pageList"></div>
+        <div class="adds"><button class="ib" type="button" data-act="addPage">+ صفحة جديدة</button></div>
+      </div>
+    </div>
+
     <div data-p="texts" class="hide">
       <div class="card">
-        <h2>أعلى الصفحة الرئيسية</h2>
-        <label for="heroTitle_ar">العنوان الكبير</label>
-        <div class="pair"><input id="heroTitle_ar"><input id="heroTitle_en" class="en" placeholder="English (optional)"></div>
-        <label for="heroLead_ar">الجملة تحت العنوان</label>
-        <div class="pair"><textarea id="heroLead_ar"></textarea><textarea id="heroLead_en" class="en" placeholder="English (optional)"></textarea></div>
+        <h2>كل نصوص الموقع</h2>
+        <p class="mut small">كل نص بالعربية وبالإنجليزية. إذا تركت خانة فارغة يرجع النص الأصلي. عناوين الفيديوهات تأتي من يوتيوب.</p>
+        <div class="filter"><input id="tq" type="search" placeholder="ابحث عن نص" aria-label="ابحث عن نص"></div>
+        <div id="textList"></div>
       </div>
     </div>
 
     <div data-p="course" class="hide">
       <div class="card">
-        <h2>صفحة الكورس</h2>
-        <label for="courseTitle_ar">عنوان الكورس</label>
-        <div class="pair"><input id="courseTitle_ar"><input id="courseTitle_en" class="en" placeholder="English (optional)"></div>
-        <label for="courseLead_ar">وصف الكورس</label>
-        <div class="pair"><textarea id="courseLead_ar"></textarea><textarea id="courseLead_en" class="en" placeholder="English (optional)"></textarea></div>
+        <h2>حلقات الكورس</h2>
+        <p class="mut small">عندما تنشر حلقة، الصق رابطها على يوتيوب فيتحوّل "قريبا" إلى زر "شاهد". عنوان الكورس ووصفه في تبويب "كل النصوص".</p>
+        <div id="eps"></div>
+        <div class="adds"><button class="ib" type="button" data-act="addEp">+ حلقة</button></div>
+      </div>
+    </div>
+
+    <div data-p="theme" class="hide">
+      <div class="card">
+        <h2>ألوان جاهزة</h2>
+        <div class="swatches" id="presets"></div>
+        <h2 style="margin-top:22px">أو اختر ألوانك</h2>
+        <div class="colors">
+          <div><label for="c_accent">اللون الأساسي (الأزرار)</label><input type="color" id="c_accent" data-bind="theme.accent"></div>
+          <div><label for="c_bg">الخلفية</label><input type="color" id="c_bg" data-bind="theme.bg"></div>
+          <div><label for="c_glow">لون اللمعة</label><input type="color" id="c_glow" data-bind="theme.glow"></div>
+        </div>
+        <p class="note">جرّب الألوان بزر "معاينة" قبل الحفظ.</p>
       </div>
       <div class="card">
-        <h2>الحلقات</h2>
-        <p class="mut small">عندما تنشر حلقة، الصق رابطها على يوتيوب، فيتحوّل "قريبا" إلى زر "شاهد".</p>
-        <div id="eps"></div>
-        <p style="margin-top:12px"><button class="btn o" type="button" id="addEp">+ إضافة حلقة</button></p>
+        <h2>اللوغو</h2>
+        <p class="mut small">اختر صورة مربعة (PNG أفضل). تُستبدل في الموقع مباشرة بعد الرفع، ويتغيّر معها رمز التبويب.</p>
+        <div class="urlrow"><img id="logoNow" src="../logo.png" alt="اللوغو الحالي" style="width:72px;height:72px"><label class="btn o" style="margin:0">اختر صورة اللوغو<input type="file" id="logoFile" accept="image/*" class="hide"></label></div>
       </div>
     </div>
 
@@ -125,9 +198,17 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
       <div class="card">
         <h2>التواصل</h2>
         <label for="email">إيميل التعاون</label>
-        <input id="email" type="email" class="en">
+        <input id="email" type="email" class="en" data-bind="email">
         <label for="instagram">رابط إنستغرام</label>
-        <input id="instagram" type="url" class="en">
+        <input id="instagram" type="url" class="en" data-bind="instagram">
+      </div>
+    </div>
+
+    <div data-p="hist" class="hide">
+      <div class="card">
+        <h2>رجوع للإعدادات السابقة</h2>
+        <p class="mut small">كل حفظ يُسجَّل هنا. اضغط "استرجاع" لتحميل نسخة قديمة، ثم "حفظ" لتطبيقها على الموقع.</p>
+        <div id="histList"><p class="mut">...</p></div>
       </div>
     </div>
   </section>
@@ -136,170 +217,449 @@ label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 <div class="bar hide" id="bar">
   <div class="in">
     <span class="msg" id="msg" role="status"></span>
+    <button class="btn o" type="button" id="preview">معاينة</button>
     <button class="btn o" type="button" id="reload">تراجع عن التغييرات</button>
     <button class="btn y" type="button" id="save">حفظ</button>
   </div>
 </div>
-
 <script>
 {
 const OWNER = "dalilok", REPO = "dalilok.github.io", BRANCH = "main";
-const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
-const CATS = ["كابكات", "تطبيقات الهاتف", "الذكاء الاصطناعي", "نصائح المونتاج", "أدوات أخرى مفيدة"];
+const REPOAPI = `https://api.github.com/repos/${OWNER}/${REPO}/`;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-
-let token = "";
-try { token = localStorage.getItem("dalilokToken") || ""; } catch (e) {}
+const clone = o => JSON.parse(JSON.stringify(o));
+let TOKEN = "";
+try { TOKEN = localStorage.getItem("dalilokToken") || ""; } catch (e) {}
 
 const msg = (t, kind) => { $("msg").textContent = t; $("msg").className = "msg" + (kind ? " " + kind : ""); };
 const dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), c => c.charCodeAt(0)));
-const enc = str => { const b = new TextEncoder().encode(str); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
 
-const gh = async (path, opts = {}) => {
-  const r = await fetch(API + path + (opts.method ? "" : `?ref=${BRANCH}&t=${Date.now()}`), {
-    ...opts,
-    headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", ...(opts.body ? { "Content-Type": "application/json" } : {}) }
+/* ====== GitHub ====== */
+const api = async (path, method = "GET", body) => {
+  const r = await fetch(REPOAPI + path, {
+    method, cache: "no-store",
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined
   });
-  if (!r.ok) { const e = new Error(r.status + ""); e.status = r.status; throw e; }
-  return r.json();
+  if (!r.ok) { const e = new Error(String(r.status)); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
 };
-const readJSON = async path => { const f = await gh(path); return { sha: f.sha, json: JSON.parse(dec(f.content)) }; };
-const writeJSON = (path, obj, sha, message) => gh(path, { method: "PUT", body: JSON.stringify({ message, branch: BRANCH, sha, content: enc(JSON.stringify(obj, null, 1) + "\n") }) });
+const readText = async (path, ref = BRANCH) => dec((await api(`contents/${path}?ref=${ref}`)).content);
+const readJSON = async (path, ref) => JSON.parse(await readText(path, ref));
+/* حفظ عدة ملفات في تعديل واحد (commit) */
+const commitFiles = async (files, message) => {
+  const ref = await api(`git/ref/heads/${BRANCH}`), base = ref.object.sha;
+  const bc = await api(`git/commits/${base}`);
+  const tree = [];
+  for (const [path, f] of Object.entries(files)) {
+    if (f.base64 != null) { const b = await api("git/blobs", "POST", { content: f.base64, encoding: "base64" }); tree.push({ path, mode: "100644", type: "blob", sha: b.sha }); }
+    else tree.push({ path, mode: "100644", type: "blob", content: f.text });
+  }
+  const t = await api("git/trees", "POST", { base_tree: bc.tree.sha, tree });
+  const c = await api("git/commits", "POST", { message, tree: t.sha, parents: [base] });
+  await api(`git/refs/heads/${BRANCH}`, "PATCH", { sha: c.sha });
+};
+const errText = e => e.status === 401 ? "المفتاح غير صالح أو انتهت مدته. اضغط تسجيل الخروج وأدخل مفتاحا جديدا."
+  : e.status === 403 || e.status === 404 ? "المفتاح لا يملك صلاحية التعديل على مستودع الموقع."
+  : e.status === 422 || e.status === 409 ? "تغيّر الموقع أثناء الحفظ. حاول مرة أخرى."
+  : "تعذّر الاتصال بـ GitHub. تحقق من الإنترنت وحاول مرة أخرى.";
 
-let CATFILE = null, DATA = null, CONTENT = null, ORIG = { cats: {}, content: "" };
+/* ====== القيم الافتراضية (نفسها في الموقع) ====== */
+const DEFCATS = [
+  {key:"capcut", ar:"كابكات", en:"CapCut", descAr:"الحاسوب والهاتف، من الصفر للاحتراف", descEn:"PC and phone, from zero to pro", color:"#3a3a2a"},
+  {key:"phone", ar:"تطبيقات الهاتف", en:"Phone apps", descAr:"VN وبدائل مجانية للمونتاج من الهاتف", descEn:"VN and free apps for editing on your phone", color:"#2e2550"},
+  {key:"ai", ar:"الذكاء الاصطناعي", en:"AI tools", descAr:"أدوات تصنع معك الفيديو من الفكرة إلى النهاية", descEn:"Tools that build the video with you, from idea to export", color:"#1f5a5b"},
+  {key:"tips", ar:"نصائح المونتاج", en:"Editing tips", descAr:"كيف تبدأ، وكيف تجعل الفيديو ممتعا", descEn:"How to start, and how to keep viewers watching", color:"#4a3d10"},
+  {key:"tools", ar:"أدوات أخرى مفيدة", en:"Other useful tools", descAr:"الصوت والتصميم والصور المصغرة، ببرامج مجانية", descEn:"Audio, design and thumbnails, with free apps", color:"#123a52"}
+];
+const BUILTIN = { hero: "أعلى الصفحة: العنوان والاشتراك وأحدث فيديو", popular: "الأكثر مشاهدة", topics: "ماذا تريد أن تتعلّم؟ (الأقسام)", course: "الكورس", news: "القائمة البريدية" };
+const DEFNAV = [{to:"#home", ar:"الرئيسية", en:"Home"}, {to:"#videos", ar:"الفيديوهات", en:"Videos"}, {to:"#course", ar:"الكورس", en:"Course"}];
+const DEFEPS = [
+  ["التعرّف على كابكات للحاسوب وتنظيم المشروع", "Getting to know CapCut for PC and organizing your project"],
+  ["القص والإيقاع: أساس أي مونتاج احترافي", "Cutting and pacing: the base of every professional edit"],
+  ["النصوص المتحركة والترجمة التلقائية", "Animated text and auto captions"],
+  ["الانتقالات والتأثيرات وتصحيح الألوان", "Transitions, effects and color correction"],
+  ["الصوت والموسيقى والتصدير بأفضل جودة", "Sound, music and exporting at the best quality"]
+].map(([ar, en]) => ({ ar, en, link: "" }));
+const DEFTHEME = { accent: "#fdc900", bg: "#0b0d0d", glow: "#1f5a5b" };
+const PRESETS = [
+  ["دليلك (الحالي)", "#fdc900", "#0b0d0d", "#1f5a5b"],
+  ["أزرق ليلي", "#ffc800", "#0a0f1f", "#1d3a8a"],
+  ["أخضر", "#c6f432", "#0b0f0b", "#1f4d2b"],
+  ["بنفسجي", "#ffb547", "#100c18", "#4b2a7a"],
+  ["أحمر", "#ff5a4e", "#0e0b0b", "#5a1f1f"],
+  ["فاتح", "#d99a00", "#f6f4ee", "#cfe3df"]
+];
+const FOOT = "للتعاون والإعلانات: dalilokchannel@gmail.com · © 2026 دليلك";
+const OLDF = { heroTitle: "تعلّم المونتاج الاحترافي بأبسط طريقة", heroLead: "هنا تجد كل ما تحتاجه لتتعلّم المونتاج حتى لو كنت مبتدئا.", courseTitle: "كابكات للحاسوب من الصفر إلى الاحتراف", courseLead: "من فتح البرنامج لأول مرة إلى تصدير فيديو احترافي. كل حلقة تبني على التي قبلها، ومعها ملف مشروع جاهز للتطبيق." };
 
-/* ---------- الفيديوهات ---------- */
+const normalize = raw => {
+  const C = clone(raw || {});
+  C.texts = C.texts && typeof C.texts === "object" ? C.texts : {};
+  for (const [f, k] of Object.entries(OLDF)) { if (C[f] && C[f].ar && !C.texts[k]) C.texts[k] = { ar: C[f].ar, en: C[f].en || "" }; delete C[f]; }
+  C.categories = Array.isArray(C.categories) && C.categories.some(c => c && c.key && c.ar) ? C.categories.filter(c => c && c.key && c.ar) : clone(DEFCATS);
+  C.home = Array.isArray(C.home) && C.home.length ? C.home : Object.keys(BUILTIN).map(id => ({ id, show: true }));
+  for (const id of Object.keys(BUILTIN)) if (!C.home.some(h => h.id === id)) C.home.push({ id, show: true });
+  C.nav = Array.isArray(C.nav) ? C.nav : clone(DEFNAV);
+  C.pages = Array.isArray(C.pages) ? C.pages : [];
+  C.theme = { ...DEFTHEME, ...(C.theme || {}) };
+  C.episodes = Array.isArray(C.episodes) ? C.episodes : clone(DEFEPS);
+  C.email = C.email || "dalilokchannel@gmail.com";
+  C.instagram = C.instagram || "https://www.instagram.com/dalilok_channel/";
+  return C;
+};
+
+/* ====== الحالة ====== */
+let OLDSLUG = null;
+document.addEventListener("focusout", () => { if (OLDSLUG != null) { OLDSLUG = null; drawNav(); drawHome(); } });
+let CONTENT = null, CATFILE = null, VK = {}, DATA = null, DEFTEXTS = [], ORIG = {}, ORIGCATS = [], DELMOVE = {}, PENDDEL = -1;
+const getP = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o);
+const setP = (o, p, v) => { const ks = p.split("."), last = ks.pop(); const t = ks.reduce((a, k) => a[k] ??= {}, o); t[last] = v; };
+const changed = () => !!CONTENT && (JSON.stringify(CONTENT) !== ORIG.content || JSON.stringify(VK) !== ORIG.vk);
+const dirty = () => changed() ? msg("لديك تغييرات غير محفوظة.") : msg("لا توجد تغييرات.");
+const catNames = () => CONTENT.categories.map(c => String(c.ar).trim());
+const field = (label, path, opts = {}) => {
+  const v = getP(CONTENT, path) ?? "", cls = opts.en ? ' class="en"' : "", ph = opts.ph ? ` placeholder="${esc(opts.ph)}"` : "";
+  const ctl = opts.area ? `<textarea data-bind="${path}"${cls}${ph} aria-label="${esc(label)}">${esc(v)}</textarea>` : `<input data-bind="${path}"${cls}${ph} aria-label="${esc(label)}" value="${esc(v)}"${opts.list ? ` list="${opts.list}"` : ""}${opts.type ? ` type="${opts.type}"` : ""}>`;
+  return opts.bare ? ctl : `<label>${esc(label)}</label>${ctl}`;
+};
+const pair = (label, base, area) => `<label>${esc(label)}</label><div class="pair">${field(label + " بالعربية", base + ".ar", { area, bare: true })}${field(label + " بالإنجليزية", base + ".en", { area, en: true, ph: "English (optional)", bare: true })}</div>`;
+const pairF = (label, a, e, area) => `<label>${esc(label)}</label><div class="pair">${field(label + " بالعربية", a, { area, bare: true })}${field(label + " بالإنجليزية", e, { area, en: true, ph: "English (optional)", bare: true })}</div>`;
+const moveBtns = (list, i, n) => `<button class="ib" type="button" data-act="up" data-list="${list}" data-i="${i}" aria-label="لأعلى"${i === 0 ? " disabled" : ""}>↑</button><button class="ib" type="button" data-act="down" data-list="${list}" data-i="${i}" aria-label="لأسفل"${i === n - 1 ? " disabled" : ""}>↓</button>`;
+const delBtn = (list, i, label = "حذف") => `<button class="ib del" type="button" data-act="del" data-list="${list}" data-i="${i}">${label}</button>`;
+const urlField = (label, path) => `<label>${esc(label)}</label><div class="urlrow">${field(label, path, { en: true, ph: "https://... أو ارفع صورة", bare: true })}<label class="ib" style="display:inline-flex;align-items:center;margin:0">رفع صورة<input type="file" accept="image/*" class="hide" data-upload="${path}"></label></div>`;
+
+/* ====== الفيديوهات ====== */
 const vids = () => {
-  const list = (CATFILE.json["الفيديوهات"] || []);
   const info = Object.fromEntries((DATA?.videos || []).map(v => [v.id, v]));
-  return list.map(e => ({ ...e, info: info[e.id] || {} })).filter(e => info[e.id] || !DATA);
+  return (CATFILE["الفيديوهات"] || []).filter(e => !DATA || info[e.id]).map(e => ({ e, info: info[e.id] || {} }));
 };
 const drawVids = () => {
-  const q = $("q").value.trim(), qc = $("qc").value;
-  const rows = vids().filter(e => (!q || String(e["العنوان"]).includes(q)) && (!qc || e["القسم"] === qc));
-  $("vlist").innerHTML = rows.map(e => `
-    <div class="row${ORIG.cats[e.id] !== e["القسم"] ? " changed" : ""}">
+  const cats = CONTENT.categories, qc = $("qc").value;
+  $("qc").innerHTML = `<option value="">كل الأقسام</option>` + cats.map(c => `<option value="${esc(c.key)}"${c.key === qc ? " selected" : ""}>${esc(c.ar)}</option>`).join("");
+  const q = $("q").value.trim();
+  const rows = vids().filter(({ e }) => (!q || String(e["العنوان"]).includes(q)) && (!qc || VK[e.id] === qc));
+  $("vlist").innerHTML = rows.map(({ e, info }) => `
+    <div class="row${ORIG.vkObj[e.id] !== VK[e.id] ? " changed" : ""}">
       <img src="https://i.ytimg.com/vi/${esc(e.id)}/mqdefault.jpg" alt="" loading="lazy">
-      <div class="t">${esc(e["العنوان"])}<small>${esc(e.info.d || "")}${e.info.v ? " · " + Number(e.info.v).toLocaleString("ar") + " مشاهدة" : ""}</small></div>
-      <select data-id="${esc(e.id)}" aria-label="قسم الفيديو">${CATS.map(c => `<option${c === e["القسم"] ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
-    </div>`).join("") || `<p class="mut">لا يوجد فيديو بهذا الاسم.</p>`;
+      <div class="t">${esc(e["العنوان"])}<small>${esc(info.d || "")}${info.v ? " · " + info.v.toLocaleString("ar-MA") + " مشاهدة" : ""}</small></div>
+      <select data-vid="${esc(e.id)}" aria-label="قسم الفيديو">${cats.map(c => `<option value="${esc(c.key)}"${c.key === VK[e.id] ? " selected" : ""}>${esc(c.ar)}</option>`).join("")}</select>
+    </div>`).join("") || `<p class="mut">لا يوجد فيديو بهذا البحث.</p>`;
 };
-$("vlist").addEventListener("change", e => {
-  const s = e.target.closest("select[data-id]"); if (!s) return;
-  const it = CATFILE.json["الفيديوهات"].find(x => x.id === s.dataset.id); if (it) it["القسم"] = s.value;
-  drawVids(); dirty();
-});
-$("q").addEventListener("input", drawVids);
-$("qc").addEventListener("change", drawVids);
-$("qc").innerHTML += CATS.map(c => `<option>${esc(c)}</option>`).join("");
 
-/* ---------- النصوص ---------- */
-const FIELDS = ["heroTitle", "heroLead", "courseTitle", "courseLead"];
+/* ====== الأقسام ====== */
+const drawCats = () => {
+  const L = CONTENT.categories, n = L.length;
+  $("catList").innerHTML = L.map((c, i) => {
+    const count = vids().filter(({ e }) => VK[e.id] === c.key).length;
+    return `<div class="item"><div class="top"><b>${esc(c.ar || "قسم بلا اسم")} <span class="mut small">· ${count} فيديو</span></b>${moveBtns("categories", i, n)}<button class="ib del" type="button" data-act="askDelCat" data-i="${i}"${n < 2 ? " disabled" : ""}>حذف</button></div>
+      ${PENDDEL === i ? `<div class="delbox"><label>أين تذهب فيديوهات هذا القسم؟</label><select id="moveTo">${L.filter((_, j) => j !== i).map(x => `<option value="${esc(x.key)}">${esc(x.ar)}</option>`).join("")}</select><div class="adds"><button class="ib del" type="button" data-act="delCat" data-i="${i}">تأكيد الحذف</button><button class="ib" type="button" data-act="cancelDel">إلغاء</button></div></div>` : ""}
+      ${pairF("اسم القسم", `categories.${i}.ar`, `categories.${i}.en`)}
+      ${pairF("الوصف", `categories.${i}.descAr`, `categories.${i}.descEn`)}
+      <label>اللون</label><input type="color" data-bind="categories.${i}.color" value="${esc(c.color || "#2a2f30")}" aria-label="لون القسم" style="max-width:120px">
+    </div>`;
+  }).join("");
+};
+
+/* ====== الصفحة الرئيسية ====== */
+const drawHome = () => {
+  const L = CONTENT.home, n = L.length;
+  $("homeList").innerHTML = L.map((h, i) => {
+    const custom = !BUILTIN[h.id];
+    return `<div class="item"><div class="top"><b>${esc(custom ? (h.ar?.title || "قسم جديد") : BUILTIN[h.id])}</b>
+      <label class="chk"><input type="checkbox" data-bind="home.${i}.show"${h.show !== false ? " checked" : ""}> ظاهر</label>
+      ${moveBtns("home", i, n)}${custom ? delBtn("home", i) : ""}</div>
+      ${custom ? pairF("العنوان", `home.${i}.ar.title`, `home.${i}.en.title`) + pairF("النص", `home.${i}.ar.text`, `home.${i}.en.text`, true)
+        + pairF("نص الزر (اختياري)", `home.${i}.ar.btn`, `home.${i}.en.btn`) + field("رابط الزر", `home.${i}.link`, { en: true, list: "navTargets", ph: "#videos أو https://..." })
+        + urlField("صورة (اختيارية)", `home.${i}.img`) : ""}
+    </div>`;
+  }).join("");
+};
+
+/* ====== القائمة والصفحات ====== */
+const drawNavTargets = () => {
+  $("navTargets").innerHTML = [["#home", "الرئيسية"], ["#videos", "الفيديوهات"], ["#course", "الكورس"], ...CONTENT.pages.map(p => ["#p-" + p.slug, p.ar?.title || p.slug])]
+    .map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+};
+const drawNav = () => {
+  const L = CONTENT.nav, n = L.length;
+  $("navList").innerHTML = L.map((x, i) => `<div class="item"><div class="top"><b>${esc(x.ar || "رابط")}</b>${moveBtns("nav", i, n)}${delBtn("nav", i)}</div>
+    ${pairF("الاسم", `nav.${i}.ar`, `nav.${i}.en`)}${field("الرابط", `nav.${i}.to`, { en: true, list: "navTargets", ph: "#videos أو https://..." })}</div>`).join("") || `<p class="mut">القائمة فارغة.</p>`;
+  drawNavTargets();
+};
+const BLOCKS = { heading: "عنوان", text: "نص", image: "صورة", button: "زر", video: "فيديو يوتيوب" };
+const drawPages = () => {
+  const P = CONTENT.pages;
+  $("pageList").innerHTML = P.map((p, i) => `<div class="item"><div class="top"><b>${esc(p.ar?.title || "صفحة")}</b><a class="ib" style="display:inline-flex;align-items:center;text-decoration:none" href="../#p-${esc(p.slug)}" target="_blank" rel="noopener">فتح</a>${delBtn("pages", i, "حذف الصفحة")}</div>
+    ${pairF("عنوان الصفحة", `pages.${i}.ar.title`, `pages.${i}.en.title`)}
+    ${field("رابط الصفحة (حروف إنجليزية وأرقام)", `pages.${i}.slug`, { en: true })}
+    <p class="note">عنوانها: dalilok.github.io/#p-${esc(p.slug)}</p>
+    ${(p.blocks || []).map((b, j, B) => `<div class="item" style="background:var(--s1)"><div class="top"><b>${BLOCKS[b.type] || b.type}</b>${moveBtns(`pages.${i}.blocks`, j, B.length)}${delBtn(`pages.${i}.blocks`, j)}</div>
+      ${b.type === "image" ? urlField("الصورة", `pages.${i}.blocks.${j}.url`) + pairF("وصف الصورة", `pages.${i}.blocks.${j}.ar`, `pages.${i}.blocks.${j}.en`)
+      : b.type === "button" ? pairF("نص الزر", `pages.${i}.blocks.${j}.ar`, `pages.${i}.blocks.${j}.en`) + field("الرابط", `pages.${i}.blocks.${j}.url`, { en: true, list: "navTargets", ph: "https://..." })
+      : b.type === "video" ? field("رابط الفيديو على يوتيوب", `pages.${i}.blocks.${j}.url`, { en: true, ph: "https://www.youtube.com/watch?v=..." })
+      : pairF(BLOCKS[b.type], `pages.${i}.blocks.${j}.ar`, `pages.${i}.blocks.${j}.en`, b.type === "text")}</div>`).join("")}
+    <div class="adds">${Object.entries(BLOCKS).map(([k, l]) => `<button class="ib" type="button" data-act="addBlock" data-i="${i}" data-type="${k}">+ ${l}</button>`).join("")}</div>
+  </div>`).join("") || `<p class="mut">لا توجد صفحات بعد.</p>`;
+  drawNavTargets();
+};
+
+/* ====== النصوص ====== */
+const drawTexts = () => {
+  const q = $("tq").value.trim().toLowerCase(), T = CONTENT.texts;
+  $("textList").innerHTML = DEFTEXTS.map(([k, en], i) => [k, en, i]).filter(([k, en]) => !q || (k + " " + en + " " + (T[k]?.ar || "") + " " + (T[k]?.en || "")).toLowerCase().includes(q))
+    .map(([k, en, i]) => `<div class="trow"><div class="pair"><textarea rows="1" data-text="${i}" data-lang="ar" aria-label="النص بالعربية" style="min-height:46px">${esc(T[k]?.ar || k)}</textarea><textarea rows="1" class="en" data-text="${i}" data-lang="en" aria-label="النص بالإنجليزية" style="min-height:46px">${esc(T[k]?.en || en)}</textarea></div></div>`).join("");
+};
+
+/* ====== الكورس ====== */
 const drawEps = () => {
-  $("eps").innerHTML = CONTENT.episodes.map((e, i) => `
-    <div class="ep">
-      <label>الحلقة ${i + 1}</label>
-      <div class="pair"><input data-ep="${i}" data-k="ar" value="${esc(e.ar)}" aria-label="عنوان الحلقة ${i + 1}"><input data-ep="${i}" data-k="en" class="en" value="${esc(e.en)}" placeholder="English (optional)" aria-label="English title ${i + 1}"></div>
-      <div class="pair" style="margin-top:8px"><input data-ep="${i}" data-k="link" class="en" value="${esc(e.link)}" placeholder="رابط الحلقة على يوتيوب (اتركه فارغا = قريبا)" aria-label="رابط الحلقة ${i + 1}"><button class="btn o" type="button" data-del="${i}">حذف الحلقة</button></div>
-    </div>`).join("");
+  const L = CONTENT.episodes, n = L.length;
+  $("eps").innerHTML = L.map((e, i) => `<div class="item"><div class="top"><b>الحلقة ${i + 1}</b>${moveBtns("episodes", i, n)}${delBtn("episodes", i)}</div>
+    ${pairF("العنوان", `episodes.${i}.ar`, `episodes.${i}.en`)}${field("رابط الحلقة على يوتيوب (عند نشرها)", `episodes.${i}.link`, { en: true, ph: "https://www.youtube.com/watch?v=..." })}</div>`).join("");
 };
-const fillTexts = () => {
-  for (const f of FIELDS) { $(f + "_ar").value = CONTENT[f]?.ar || ""; $(f + "_en").value = CONTENT[f]?.en || ""; }
+
+/* ====== الألوان ====== */
+const drawTheme = () => {
+  const t = CONTENT.theme;
+  $("presets").innerHTML = PRESETS.map(([n, a, b, g], i) => `<button class="sw${t.accent === a && t.bg === b && t.glow === g ? " on" : ""}" type="button" data-act="preset" data-i="${i}" style="background:radial-gradient(80% 120% at 0 0,${g},${b});color:${b === "#f6f4ee" ? "#14191a" : "#fff"}"><i style="background:${a}"></i>${esc(n)}</button>`).join("");
+  $("c_accent").value = t.accent; $("c_bg").value = t.bg; $("c_glow").value = t.glow;
+};
+
+const drawAll = () => {
+  drawVids(); drawCats(); drawHome(); drawNav(); drawPages(); drawTexts(); drawEps(); drawTheme();
   $("email").value = CONTENT.email || ""; $("instagram").value = CONTENT.instagram || "";
-  drawEps();
 };
-const readTexts = () => {
-  for (const f of FIELDS) CONTENT[f] = { ar: $(f + "_ar").value.trim(), en: $(f + "_en").value.trim() };
-  CONTENT.email = $("email").value.trim(); CONTENT.instagram = $("instagram").value.trim();
-};
+
+/* ====== التعديل ====== */
 document.addEventListener("input", e => {
   const t = e.target;
-  if (t.dataset.ep) CONTENT.episodes[+t.dataset.ep][t.dataset.k] = t.value.trim();
-  if (t.closest("[data-p=texts],[data-p=course],[data-p=contact]")) { readTexts(); dirty(); }
+  if (t.dataset.bind) {
+    const p = t.dataset.bind;
+    const v = t.type === "checkbox" ? t.checked : t.value;
+    if (/^pages\.\d+\.slug$/.test(p) && OLDSLUG == null) OLDSLUG = getP(CONTENT, p);
+    setP(CONTENT, p, v);
+    if (/^theme\./.test(p)) drawTheme();
+    if (/^pages\.\d+\.slug$/.test(p)) { const s = v.toLowerCase().replace(/[^a-z0-9-]/g, "-"); if (s !== v) { t.value = s; setP(CONTENT, p, s); }
+      for (const x of [...CONTENT.nav.map(n => [n, "to"]), ...CONTENT.home.map(h => [h, "link"]), ...CONTENT.pages.flatMap(pg => (pg.blocks || []).map(b => [b, "url"]))]) if (x[0][x[1]] === "#p-" + OLDSLUG) x[0][x[1]] = "#p-" + s;
+      OLDSLUG = s; t.closest(".item").querySelector(".note").textContent = "عنوانها: dalilok.github.io/#p-" + s; drawNavTargets(); }
+    dirty();
+  } else if (t.dataset.text != null) {
+    const [k, en] = DEFTEXTS[+t.dataset.text], cur = CONTENT.texts[k] || { ar: k, en };
+    cur[t.dataset.lang] = t.value;
+    if ((cur.ar.trim() || k) === k && (cur.en.trim() || en) === en) delete CONTENT.texts[k]; else CONTENT.texts[k] = { ar: cur.ar.trim() ? cur.ar : k, en: cur.en.trim() ? cur.en : en };
+    dirty();
+  } else if (t.id === "q") drawVids();
+  else if (t.id === "tq") drawTexts();
 });
-$("eps").addEventListener("click", e => {
-  const b = e.target.closest("[data-del]"); if (!b) return;
-  CONTENT.episodes.splice(+b.dataset.del, 1); drawEps(); dirty();
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.vid) { VK[t.dataset.vid] = t.value; drawVids(); dirty(); }
+  else if (t.id === "qc") drawVids();
+  else if (t.dataset.bind && /\.(ar)$/.test(t.dataset.bind) && /^(categories|home|nav|pages)\./.test(t.dataset.bind)) { redraw(t.dataset.bind.split(".")[0]); }
+  else if (t.dataset.upload) upload(t);
+  else if (t.id === "logoFile") uploadLogo(t);
 });
-$("addEp").addEventListener("click", () => { CONTENT.episodes.push({ ar: "", en: "", link: "" }); drawEps(); dirty(); });
+const redraw = which => ({ categories: () => { drawCats(); drawVids(); }, home: drawHome, nav: drawNav, pages: drawPages, episodes: drawEps })[which]?.();
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || !CONTENT) return;
+  const act = b.dataset.act, i = +b.dataset.i, list = b.dataset.list ? getP(CONTENT, b.dataset.list) : null;
+  const root = (b.dataset.list || "").split(".")[0];
+  if (act === "up" || act === "down") { const j = act === "up" ? i - 1 : i + 1; [list[i], list[j]] = [list[j], list[i]]; redraw(root); }
+  else if (act === "del") { list.splice(i, 1); redraw(root); }
+  else if (act === "askDelCat") { PENDDEL = i; drawCats(); }
+  else if (act === "cancelDel") { PENDDEL = -1; drawCats(); }
+  else if (act === "delCat") {
+    const c = CONTENT.categories[i], to = CONTENT.categories.find(x => x.key === $("moveTo").value);
+    for (const id of Object.keys(VK)) if (VK[id] === c.key) VK[id] = to.key;
+    DELMOVE[c.key] = to.key; CONTENT.categories.splice(i, 1); PENDDEL = -1; drawCats(); drawVids();
+  }
+  else if (act === "addCat") { CONTENT.categories.push({ key: "c" + Date.now().toString(36), ar: "قسم جديد " + (CONTENT.categories.length + 1), en: "", descAr: "", descEn: "", color: "#2a2f30" }); drawCats(); drawVids(); }
+  else if (act === "addHome") { CONTENT.home.push({ id: "s" + Date.now().toString(36), type: "custom", show: true, ar: { title: "قسم جديد", text: "", btn: "" }, en: { title: "", text: "", btn: "" }, link: "", img: "" }); drawHome(); }
+  else if (act === "addNav") { CONTENT.nav.push({ to: "", ar: "رابط جديد", en: "" }); drawNav(); }
+  else if (act === "addPage") {
+    let n = CONTENT.pages.length + 1; while (CONTENT.pages.some(p => p.slug === "page-" + n)) n++;
+    CONTENT.pages.push({ slug: "page-" + n, ar: { title: "صفحة جديدة" }, en: { title: "" }, blocks: [{ type: "text", ar: "", en: "" }] });
+    CONTENT.nav.push({ to: "#p-page-" + n, ar: "صفحة جديدة", en: "" });
+    drawPages(); drawNav();
+  }
+  else if (act === "addBlock") { CONTENT.pages[i].blocks ??= []; CONTENT.pages[i].blocks.push({ type: b.dataset.type, ar: "", en: "", url: "" }); drawPages(); }
+  else if (act === "addEp") { CONTENT.episodes.push({ ar: "", en: "", link: "" }); drawEps(); }
+  else if (act === "preset") { const [, a, bg, g] = PRESETS[i]; CONTENT.theme = { accent: a, bg, glow: g }; drawTheme(); }
+  else if (act === "restore") return restore(b.dataset.sha, b.dataset.when);
+  else return;
+  dirty();
+});
 
-/* ---------- الحفظ ---------- */
-const changes = () => {
-  const cats = CATFILE ? CATFILE.json["الفيديوهات"].filter(e => ORIG.cats[e.id] !== e["القسم"]).length : 0;
-  const texts = CONTENT && JSON.stringify(CONTENT) !== ORIG.content;
-  return { cats, texts };
+/* ====== رفع الصور ====== */
+const fileB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
+const upload = async input => {
+  const f = input.files[0]; input.value = ""; if (!f) return;
+  if (!/^image\//.test(f.type)) return msg("اختر ملف صورة.", "err");
+  if (f.size > 5e6) return msg("الصورة أكبر من 5 ميغا. صغّرها ثم أعد المحاولة.", "err");
+  const ext = (f.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+  const path = `images/${Date.now().toString(36)}.${ext}`;
+  msg("جارٍ رفع الصورة...");
+  try {
+    await commitFiles({ [path]: { base64: await fileB64(f) } }, "رفع صورة من لوحة التحكم");
+    setP(CONTENT, input.dataset.upload, path); redraw(input.dataset.upload.split(".")[0]);
+    msg("رُفعت الصورة. اضغط حفظ ليظهر القسم بها، وتظهر في الموقع بعد دقيقة أو دقيقتين.", "ok");
+  } catch (e) { msg(errText(e), "err"); }
 };
-const dirty = () => {
-  const c = changes(), n = c.cats + (c.texts ? 1 : 0);
-  msg(n ? `لديك تغييرات غير محفوظة${c.cats ? ` (${c.cats} فيديو)` : ""}${c.texts ? " (نصوص)" : ""}` : "لا توجد تغييرات");
+const toPng = (f, size) => new Promise((ok, no) => {
+  const img = new Image(); img.onload = () => {
+    const s = Math.min(1, size / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL("image/png").split(",")[1]); URL.revokeObjectURL(img.src);
+  }; img.onerror = no; img.src = URL.createObjectURL(f);
+});
+const uploadLogo = async input => {
+  const f = input.files[0]; input.value = ""; if (!f) return;
+  if (!/^image\//.test(f.type)) return msg("اختر ملف صورة.", "err");
+  msg("جارٍ رفع اللوغو...");
+  try {
+    const [big, small] = await Promise.all([toPng(f, 480), toPng(f, 64)]);
+    await commitFiles({ "logo.png": { base64: big }, "favicon.png": { base64: small } }, "تغيير اللوغو من لوحة التحكم");
+    $("logoNow").src = "data:image/png;base64," + big;
+    msg("تم تغيير اللوغو. يظهر في الموقع بعد دقيقة أو دقيقتين.", "ok");
+  } catch (e) { msg(errText(e), "err"); }
+};
+
+/* ====== الحفظ ====== */
+const catFileOut = C => {
+  const nameOf = Object.fromEntries(C.categories.map(c => [c.key, c.ar]));
+  return { ...clone(CATFILE), "الفيديوهات": (CATFILE["الفيديوهات"] || []).map(e => ({ ...e, "القسم": nameOf[VK[e.id]] || C.categories[0].ar })) };
+};
+const cleanContent = () => {
+  const C = clone(CONTENT);
+  C.categories = C.categories.map(c => ({ ...c, ar: String(c.ar).trim() }));
+  return C;
+};
+const check = () => {
+  const names = catNames();
+  if (names.some(n => !n)) return "كل قسم يحتاج اسما.";
+  if (new Set(names).size !== names.length) return "يوجد قسمان بنفس الاسم. غيّر اسم أحدهما.";
+  const slugs = CONTENT.pages.map(p => p.slug);
+  if (slugs.some(s => !/^[a-z0-9-]+$/.test(s || ""))) return "رابط كل صفحة يحتاج حروفا إنجليزية أو أرقاما.";
+  if (new Set(slugs).size !== slugs.length) return "يوجد صفحتان بنفس الرابط.";
+  return "";
 };
 $("save").addEventListener("click", async () => {
-  const c = changes();
-  if (!c.cats && !c.texts) { msg("لا توجد تغييرات للحفظ"); return; }
-  if (CONTENT.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONTENT.email)) { msg("الإيميل غير صحيح", "err"); return; }
+  if (!changed()) return msg("لا توجد تغييرات للحفظ.");
+  const bad = check(); if (bad) return msg(bad, "err");
   $("save").disabled = true; msg("جارٍ الحفظ...");
-  try {
-    if (c.cats) {
-      const want = Object.fromEntries(CATFILE.json["الفيديوهات"].filter(e => ORIG.cats[e.id] !== e["القسم"]).map(e => [e.id, e["القسم"]]));
-      const fresh = await readJSON("categories.json");
-      for (const e of fresh.json["الفيديوهات"]) if (want[e.id]) e["القسم"] = want[e.id];
-      await writeJSON("categories.json", fresh.json, fresh.sha, "تغيير أقسام الفيديوهات من لوحة التحكم");
+  const C = cleanContent();
+  const nameOf = Object.fromEntries(C.categories.map(c => [c.key, c.ar]));
+  const want = Object.fromEntries(Object.entries(VK).map(([id, k]) => [id, nameOf[k] || C.categories[0].ar]));
+  const origKey = Object.fromEntries(ORIGCATS.map(c => [String(c.ar).trim(), c.key]));
+  const merge = fresh => {
+    fresh["الفيديوهات"] = Array.isArray(fresh["الفيديوهات"]) ? fresh["الفيديوهات"] : [];
+    for (const e of fresh["الفيديوهات"]) {
+      if (want[e.id] != null) { e["القسم"] = want[e.id]; continue; }
+      const k = origKey[String(e["القسم"] || "").trim()];
+      e["القسم"] = nameOf[k] || nameOf[DELMOVE[k]] || (Object.values(nameOf).includes(e["القسم"]) ? e["القسم"] : C.categories[0].ar);
     }
-    if (c.texts) {
-      let sha; try { sha = (await gh("content.json")).sha; } catch (e) { if (e.status !== 404) throw e; }
-      await writeJSON("content.json", CONTENT, sha, "تعديل نصوص الموقع من لوحة التحكم");
+    fresh["الأقسام المتاحة"] = C.categories.map(c => c.ar);
+    return fresh;
+  };
+  for (let tries = 0; ; tries++) {
+    try {
+      let fresh; try { fresh = await readJSON("categories.json"); } catch (e) { if (e.status !== 404) throw e; fresh = catFileOut(C); }
+      await commitFiles({ "content.json": { text: JSON.stringify(C, null, 1) + "\n" }, "categories.json": { text: JSON.stringify(merge(fresh), null, 1) + "\n" } }, "تعديل الموقع من لوحة التحكم");
+      break;
+    } catch (e) {
+      if ((e.status === 422 || e.status === 409) && tries < 2) continue;
+      $("save").disabled = false; return msg(errText(e), "err");
     }
-    await load(true);
-    msg("تم الحفظ ✓ يتحدّث الموقع خلال دقيقة أو دقيقتين.", "ok");
-  } catch (e) {
-    msg(e.status === 401 || e.status === 403 ? "المفتاح لا يملك صلاحية الحفظ أو انتهت صلاحيته. سجّل الخروج وأدخل مفتاحا جديدا." : "لم يتم الحفظ، حاول مرة أخرى.", "err");
-  } finally { $("save").disabled = false; }
+  }
+  await load(true);
+  $("save").disabled = false;
+  msg("تم الحفظ. الموقع يتحدّث خلال دقيقة أو دقيقتين.", "ok");
 });
-$("reload").addEventListener("click", () => load());
+$("reload").addEventListener("click", () => { if (!changed() || confirm("تريد إلغاء كل التغييرات غير المحفوظة؟")) load(); });
+$("preview").addEventListener("click", () => {
+  const bad = check(); if (bad) return msg(bad, "err");
+  try { const C = cleanContent(); localStorage.setItem("dalilokDraft", JSON.stringify({ content: C, cats: catFileOut(C), at: Date.now() })); } catch (e) { return msg("تعذّرت المعاينة في هذا المتصفح.", "err"); }
+  window.open("../?preview=1", "dalilokPreview");
+});
 
-/* ---------- التحميل ---------- */
-const load = async (quiet) => {
-  if (!quiet) msg("جارٍ التحميل...");
-  CATFILE = await readJSON("categories.json");
-  try { DATA = (await readJSON("data.json")).json; } catch (e) { DATA = null; }
-  try { CONTENT = (await readJSON("content.json")).json; } catch (e) { if (e.status !== 404) throw e; CONTENT = {}; }
-  CONTENT.episodes = Array.isArray(CONTENT.episodes) ? CONTENT.episodes : [];
-  ORIG.cats = Object.fromEntries(CATFILE.json["الفيديوهات"].map(e => [e.id, e["القسم"]]));
-  ORIG.content = JSON.stringify(CONTENT);
-  drawVids(); fillTexts();
-  if (!quiet) msg("لا توجد تغييرات");
+/* ====== السجل ====== */
+const drawHist = async () => {
+  $("histList").innerHTML = `<p class="mut">جارٍ التحميل...</p>`;
+  try {
+    const L = await api(`commits?path=content.json&sha=${BRANCH}&per_page=20`);
+    $("histList").innerHTML = L.map((c, i) => { const when = new Date(c.commit.author.date).toLocaleString("ar-MA", { dateStyle: "medium", timeStyle: "short" });
+      return `<div class="hist"><div>${esc(c.commit.message.split("\n")[0])}<small>${esc(when)}${i === 0 ? " · النسخة الحالية" : ""}</small></div>${i === 0 ? "" : `<button class="ib" type="button" data-act="restore" data-sha="${esc(c.sha)}" data-when="${esc(when)}">استرجاع</button>`}</div>`; }).join("") || `<p class="mut">لا يوجد سجل بعد.</p>`;
+  } catch (e) { $("histList").innerHTML = `<p class="msg err">${esc(errText(e))}</p>`; }
+};
+const restore = async (sha, when) => {
+  if (changed() && !confirm("لديك تغييرات غير محفوظة ستُستبدل. متابعة؟")) return;
+  msg("جارٍ تحميل النسخة القديمة...");
+  try {
+    CONTENT = normalize(await readJSON("content.json", sha));
+    let old = null; try { old = await readJSON("categories.json", sha); } catch (e) {}
+    const keyOf = Object.fromEntries(CONTENT.categories.map(c => [String(c.ar).trim(), c.key])), keys = new Set(Object.values(keyOf));
+    for (const e of old?.["الفيديوهات"] || []) { const k = keyOf[String(e["القسم"] || "").trim()]; if (k && e.id in VK) VK[e.id] = k; }
+    for (const id of Object.keys(VK)) if (!keys.has(VK[id])) VK[id] = CONTENT.categories[0].key;
+    DELMOVE = {}; PENDDEL = -1; drawAll();
+    msg(`حمّلت نسخة ${when}. راجعها بزر معاينة، ثم اضغط حفظ لتطبيقها.`);
+  } catch (e) { msg(errText(e), "err"); }
 };
 
+/* ====== التحميل ====== */
+const HIDDEN = new Set(["دليلك، الصفحة الرئيسية", "شعار دليلك", "القائمة", "ابحث في الدروس", "التصنيفات", "روابط"]);
+const parseDict = html => {
+  const a = html.indexOf("const DICT = {"), b = html.indexOf("};", a); if (a < 0) return [];
+  const out = [], re = /"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"/g, body = html.slice(a, b);
+  for (let m; (m = re.exec(body));) { const k = JSON.parse(`"${m[1]}"`), v = JSON.parse(`"${m[2]}"`); if (k !== FOOT && !HIDDEN.has(k) && !out.some(x => x[0] === k)) out.push([k, v]); }
+  return out;
+};
+const load = async quiet => {
+  if (!quiet) msg("جارٍ التحميل...");
+  const [c, f, d, html] = await Promise.all([
+    readJSON("content.json").catch(e => { if (e.status === 404) return {}; throw e; }),
+    readJSON("categories.json").catch(e => { if (e.status === 404) return { "الفيديوهات": [] }; throw e; }),
+    readJSON("data.json").catch(() => null),
+    readText("index.html").catch(() => "")
+  ]);
+  CONTENT = normalize(c); CATFILE = f; DATA = d; DEFTEXTS = parseDict(html);
+  for (const [k, en] of DEFTEXTS) { const o = CONTENT.texts[k]; if (o && o.ar === k && (o.en || en) === en) delete CONTENT.texts[k]; }
+  if (!Array.isArray(CATFILE["الفيديوهات"])) CATFILE["الفيديوهات"] = [];
+  ORIGCATS = clone(CONTENT.categories); DELMOVE = {}; PENDDEL = -1;
+  const keyOf = Object.fromEntries(CONTENT.categories.map(c => [String(c.ar).trim(), c.key]));
+  VK = Object.fromEntries(CATFILE["الفيديوهات"].filter(e => e.id).map(e => [e.id, keyOf[String(e["القسم"] || "").trim()] || CONTENT.categories[0].key]));
+  ORIG = { content: JSON.stringify(CONTENT), vk: JSON.stringify(VK), vkObj: clone(VK) };
+  drawAll();
+  if (!quiet) msg("لا توجد تغييرات.");
+};
 const start = async () => {
-  try {
-    await load();
-    $("login").classList.add("hide"); $("panel").classList.remove("hide"); $("bar").classList.remove("hide"); $("logout").classList.remove("hide");
-  } catch (e) {
-    $("login").classList.remove("hide"); $("panel").classList.add("hide"); $("bar").classList.add("hide");
-    $("loginMsg").textContent = e.status === 401 ? "المفتاح غير صحيح أو انتهت صلاحيته." : e.status === 404 || e.status === 403 ? "المفتاح لا يملك صلاحية على مستودع الموقع." : "تعذّر الاتصال بـ GitHub، حاول مرة أخرى.";
+  $("login").classList.add("hide"); $("panel").classList.remove("hide"); $("bar").classList.remove("hide"); $("logout").classList.remove("hide");
+  try { await load(); }
+  catch (e) {
+    if (e.status === 401 || e.status === 403 || e.status === 404) { try { localStorage.removeItem("dalilokToken"); } catch (x) {} TOKEN = ""; showLogin(errText(e)); }
+    else msg(errText(e), "err");
   }
 };
-
+const showLogin = t => { $("panel").classList.add("hide"); $("bar").classList.add("hide"); $("logout").classList.add("hide"); $("login").classList.remove("hide"); $("loginMsg").textContent = t || ""; };
 $("loginBtn").addEventListener("click", () => {
   const v = $("token").value.trim(); if (!v) return;
-  token = v; $("token").value = "";
-  try { localStorage.setItem("dalilokToken", token); } catch (e) {}
-  $("loginMsg").textContent = ""; start();
+  TOKEN = v; $("token").value = "";
+  try { localStorage.setItem("dalilokToken", v); } catch (e) {}
+  start();
 });
 $("token").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
 $("logout").addEventListener("click", () => {
-  try { localStorage.removeItem("dalilokToken"); } catch (e) {}
-  token = ""; location.reload();
+  if (changed() && !confirm("لديك تغييرات غير محفوظة. تسجيل الخروج يلغيها. متابعة؟")) return;
+  try { localStorage.removeItem("dalilokToken"); } catch (e) {} TOKEN = ""; CONTENT = null; showLogin("");
 });
 document.querySelector(".tabs").addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll("[data-p]").forEach(p => p.classList.toggle("hide", p.dataset.p !== b.dataset.t));
+  if (b.dataset.t === "hist") drawHist();
 });
-addEventListener("beforeunload", e => { const c = changes(); if (c.cats || c.texts) e.preventDefault(); });
-
-if (token) start();
+addEventListener("beforeunload", e => { if (changed()) e.preventDefault(); });
+if (TOKEN) start();
 }
 </script>
 </body>
