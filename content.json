@@ -1,20 +1,4 @@
 {
- "heroTitle": {
-  "ar": "تعلّم المونتاج الاحترافي بأبسط طريقة",
-  "en": "Learn professional video editing, the simple way"
- },
- "heroLead": {
-  "ar": "هنا تجد كل ما تحتاجه لتتعلّم المونتاج حتى لو كنت مبتدئا.",
-  "en": "Everything you need to learn video editing, even if you are a complete beginner."
- },
- "courseTitle": {
-  "ar": "كابكات للحاسوب من الصفر إلى الاحتراف",
-  "en": "CapCut for PC, from zero to pro"
- },
- "courseLead": {
-  "ar": "من فتح البرنامج لأول مرة إلى تصدير فيديو احترافي. كل حلقة تبني على التي قبلها، ومعها ملف مشروع جاهز للتطبيق.",
-  "en": "From opening the app for the first time to exporting a professional video. Each episode builds on the last one and comes with a ready project file to practice on."
- },
  "episodes": [
   {
    "ar": "التعرّف على كابكات للحاسوب وتنظيم المشروع",
@@ -43,5 +27,98 @@
   }
  ],
  "email": "dalilokchannel@gmail.com",
- "instagram": "https://www.instagram.com/dalilok_channel/"
+ "instagram": "https://www.instagram.com/dalilok_channel/",
+ "texts": {
+  "تعلّم المونتاج الاحترافي بأبسط طريقة": {
+   "ar": "تعلّم المونتاج الاحترافي بأبسط طريقة (تجربة)",
+   "en": "Learn professional video editing, the simple way"
+  }
+ },
+ "categories": [
+  {
+   "key": "capcut",
+   "ar": "كابكات",
+   "en": "CapCut",
+   "descAr": "الحاسوب والهاتف، من الصفر للاحتراف",
+   "descEn": "PC and phone, from zero to pro",
+   "color": "#3a3a2a"
+  },
+  {
+   "key": "phone",
+   "ar": "تطبيقات الهاتف",
+   "en": "Phone apps",
+   "descAr": "VN وبدائل مجانية للمونتاج من الهاتف",
+   "descEn": "VN and free apps for editing on your phone",
+   "color": "#2e2550"
+  },
+  {
+   "key": "ai",
+   "ar": "الذكاء الاصطناعي",
+   "en": "AI tools",
+   "descAr": "أدوات تصنع معك الفيديو من الفكرة إلى النهاية",
+   "descEn": "Tools that build the video with you, from idea to export",
+   "color": "#1f5a5b"
+  },
+  {
+   "key": "tips",
+   "ar": "نصائح المونتاج",
+   "en": "Editing tips",
+   "descAr": "كيف تبدأ، وكيف تجعل الفيديو ممتعا",
+   "descEn": "How to start, and how to keep viewers watching",
+   "color": "#4a3d10"
+  },
+  {
+   "key": "tools",
+   "ar": "أدوات أخرى مفيدة",
+   "en": "Other useful tools",
+   "descAr": "الصوت والتصميم والصور المصغرة، ببرامج مجانية",
+   "descEn": "Audio, design and thumbnails, with free apps",
+   "color": "#123a52"
+  }
+ ],
+ "home": [
+  {
+   "id": "hero",
+   "show": true
+  },
+  {
+   "id": "popular",
+   "show": true
+  },
+  {
+   "id": "topics",
+   "show": true
+  },
+  {
+   "id": "course",
+   "show": true
+  },
+  {
+   "id": "news",
+   "show": true
+  }
+ ],
+ "nav": [
+  {
+   "to": "#home",
+   "ar": "الرئيسية",
+   "en": "Home"
+  },
+  {
+   "to": "#videos",
+   "ar": "الفيديوهات",
+   "en": "Videos"
+  },
+  {
+   "to": "#course",
+   "ar": "الكورس",
+   "en": "Course"
+  }
+ ],
+ "pages": [],
+ "theme": {
+  "accent": "#fdc900",
+  "bg": "#0b0d0d",
+  "glow": "#1f5a5b"
+ }
 }
