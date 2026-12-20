@@ -401,7 +401,8 @@ const isLive = !/claude|anthropic/.test(location.hostname);
 const tx = (o, f) => (lang === "en" && o?.en?.[f]) || o?.ar?.[f] || "";
 
 const thumb = x => { const c = CATS[x.c] || {}; return `<div class="th"${c.color ? ` style="--g:${c.color}"` : ""}><i>${esc(x.w || c.name)}</i>${x.id && isLive ? `<img src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}${x.d ? `<span class="d">${esc(x.d)}</span>` : ""}</div>`; };
-const card = x => `<a class="v" href="${esc(urlOf(x))}">${thumb(x)}<h3 dir="rtl" lang="ar">${esc(x.t)}</h3><div class="m">${esc(CATS[x.c].name)}${x.v ? " · " + num(x.v) + L(" مشاهدة", " views") : ""}</div></a>`;
+const catNames = x => x.cs.map(k => CATS[k].name).join(L("، ", ", "));
+const card = x => `<a class="v" href="${esc(urlOf(x))}">${thumb(x)}<h3 dir="rtl" lang="ar">${esc(x.t)}</h3><div class="m">${esc(catNames(x))}${x.v ? " · " + num(x.v) + L(" مشاهدة", " views") : ""}</div></a>`;
 
 let VIDEOS = [];
 let cat = "all";
@@ -409,7 +410,7 @@ let cat = "all";
 const drawLib = () => {
   const q = $("q").value.trim().toLowerCase();
   if (cat !== "all" && !CATS[cat]) cat = "all";
-  const rows = VIDEOS.filter(x => (cat === "all" || x.c === cat) && (!q || x.t.toLowerCase().includes(q) || CATS[x.c].name.toLowerCase().includes(q)));
+  const rows = VIDEOS.filter(x => (cat === "all" || x.cs.includes(cat)) && (!q || x.t.toLowerCase().includes(q) || catNames(x).toLowerCase().includes(q)));
   $("lib").innerHTML = rows.length ? rows.map(card).join("") : `<div class="empty">${L("لا يوجد درس بهذا الاسم بعد. جرّب كلمة أخرى.", "No lesson matches that yet. Try another word.")}</div>`;
   document.querySelectorAll(".chip").forEach(b => b.classList.toggle("on", b.dataset.k === cat));
 };
@@ -460,7 +461,10 @@ const applyContent = c => {
 const applyCatFile = f => {
   const byName = Object.fromEntries(CATLIST.map(c => [String(c.ar).trim(), c.key]));
   IDMAP = {};
-  for (const e of (f && f["الفيديوهات"]) || []) { const k = byName[String(e["القسم"] || "").trim()]; if (k && e.id) IDMAP[e.id] = k; }
+  for (const e of (f && f["الفيديوهات"]) || []) {
+    const ks = [...new Set((Array.isArray(e["القسم"]) ? e["القسم"] : [e["القسم"]]).map(n => byName[String(n || "").trim()]).filter(Boolean))];
+    if (ks.length && e.id) IDMAP[e.id] = ks;
+  }
 };
 
 /* ترتيب أقسام الصفحة الرئيسية وإخفاؤها، والأقسام التي تضيفها أنت */
@@ -506,7 +510,11 @@ const drawPage = () => {
   $("pageView").innerHTML = `<div class="band pagehead"><div class="wrap"><div class="blocks"><h1>${esc(tx(p, "title"))}</h1>${blocks}</div></div></div>`;
 };
 
-const render = data => { DATA = data; VIDEOS = (data.videos || []).map(x => ({...x, c: IDMAP[x.id] || (CATS[x.c] ? x.c : catOf(x.t))})); paint(); };
+const render = data => { DATA = data; VIDEOS = (data.videos || []).map(x => {
+  const cs = IDMAP[x.id] || (Array.isArray(x.cs) ? x.cs.filter(k => CATS[k]) : []).concat(CATS[x.c] && !(x.cs || []).includes(x.c) ? [x.c] : []);
+  const list = cs.length ? cs : [catOf(x.t)];
+  return {...x, cs: list, c: list[0]};
+}); /* كل فيديو يُحسب مرة واحدة، ويظهر في كل أقسامه */ paint(); };
 const paint = () => {
   const data = DATA;
   applyStatic();
@@ -547,7 +555,7 @@ const paintStatic = () => {
 $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { cat = b.dataset.k; drawLib(); } });
 $("q").addEventListener("input", drawLib);
 $("topics").addEventListener("click", e => { const a = e.target.closest("[data-cat]"); if (a) { cat = a.dataset.cat; drawLib(); } });
-addEventListener("claude:export", e => e.detail.setRows("#lib", VIDEOS.map(x => ({"العنوان": x.t, "التصنيف": CATS[x.c].name, "المدة": x.d, "المشاهدات": x.v || "", "الرابط": urlOf(x)}))));
+addEventListener("claude:export", e => e.detail.setRows("#lib", VIDEOS.map(x => ({"العنوان": x.t, "التصنيف": catNames(x), "المدة": x.d, "المشاهدات": x.v || "", "الرابط": urlOf(x)}))));
 
 /* المعاينة من لوحة التحكم: تعرض التغييرات قبل حفظها */
 let DRAFT = null;
