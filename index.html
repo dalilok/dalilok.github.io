@@ -152,8 +152,8 @@ footer nav{flex:none;justify-content:flex-start}
   <div class="hero band">
     <div class="wrap">
       <img class="logo" src="logo.png" alt="شعار دليلك" width="132" height="132">
-      <h1>تعلّم المونتاج الاحترافي بأبسط طريقة</h1>
-      <p class="lead">هنا تجد كل ما تحتاجه لتتعلّم المونتاج حتى لو كنت مبتدئا.</p>
+      <h1 id="heroTitle">تعلّم المونتاج الاحترافي بأبسط طريقة</h1>
+      <p class="lead" id="heroLead">هنا تجد كل ما تحتاجه لتتعلّم المونتاج حتى لو كنت مبتدئا.</p>
       <div class="acts">
         <a class="btn y" href="https://www.youtube.com/channel/UCYSyVgXzbOpOq5QcbhAJCCg?sub_confirmation=1">اشترك في القناة</a>
         <a class="btn o" href="#videos">تصفّح الدروس</a>
@@ -185,8 +185,8 @@ footer nav{flex:none;justify-content:flex-start}
     <div class="wrap">
       <div>
         <p class="kick">قريبا · مجانا</p>
-        <h2>كورس كابكات للحاسوب من الصفر</h2>
-        <p>سلسلة قصيرة مرتبة حلقة بحلقة، مع ملفات المشاريع لتطبّق خطوة بخطوة.</p>
+        <h2 id="courseTitleHome">كورس كابكات للحاسوب من الصفر</h2>
+        <p id="courseLeadHome">سلسلة قصيرة مرتبة حلقة بحلقة، مع ملفات المشاريع لتطبّق خطوة بخطوة.</p>
         <a class="btn y" href="#course">تفاصيل الكورس</a>
       </div>
       <ul class="eps" id="epsHome"></ul>
@@ -230,8 +230,8 @@ footer nav{flex:none;justify-content:flex-start}
     <div class="wrap">
       <div>
         <p class="kick">كورس مجاني · قريبا</p>
-        <h1>كابكات للحاسوب من الصفر إلى الاحتراف</h1>
-        <p>من فتح البرنامج لأول مرة إلى تصدير فيديو احترافي. كل حلقة تبني على التي قبلها، ومعها ملف مشروع جاهز للتطبيق.</p>
+        <h1 id="courseTitle">كابكات للحاسوب من الصفر إلى الاحتراف</h1>
+        <p id="courseLead">من فتح البرنامج لأول مرة إلى تصدير فيديو احترافي. كل حلقة تبني على التي قبلها، ومعها ملف مشروع جاهز للتطبيق.</p>
         <a class="btn y" href="#notify">نبّهني عند النزول</a>
       </div>
       <ul class="eps" id="epsFull"></ul>
@@ -277,11 +277,11 @@ footer nav{flex:none;justify-content:flex-start}
     <a class="brand" href="#home"><img src="logo.png" alt="" width="40" height="40"><span>دليلك</span></a>
     <nav aria-label="روابط">
       <a href="https://www.youtube.com/channel/UCYSyVgXzbOpOq5QcbhAJCCg">يوتيوب</a>
-      <a href="https://www.instagram.com/dalilok_channel/">إنستغرام</a>
-      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dalilokchannel@gmail.com" target="_blank" rel="noopener" style="direction:ltr">dalilokchannel@gmail.com</a>
+      <a id="igLink" href="https://www.instagram.com/dalilok_channel/">إنستغرام</a>
+      <a id="mailLink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dalilokchannel@gmail.com" target="_blank" rel="noopener" style="direction:ltr">dalilokchannel@gmail.com</a>
       <button class="lang" type="button" id="copyMail">نسخ الإيميل</button>
     </nav>
-    <p class="mut small" style="margin:0;flex-basis:100%">للتعاون والإعلانات: dalilokchannel@gmail.com · © 2026 دليلك</p>
+    <p class="mut small" id="footNote" style="margin:0;flex-basis:100%">للتعاون والإعلانات: dalilokchannel@gmail.com · © 2026 دليلك</p>
   </div>
 </footer>
 
@@ -385,6 +385,32 @@ const drawLib = () => {
 };
 
 let DATA = {};
+let EPI = [];
+let EMAIL = "dalilokchannel@gmail.com";
+/* النصوص التي تُعدَّل من لوحة التحكم (content.json) */
+const setPair = (id, ar, en) => {
+  const el = $(id); if (!el || !ar) return;
+  for (const s of STATIC) if (s[1] === "nodeValue" && s[0].parentNode === el) { s[2] = ar; s[3] = en || s[3]; return; }
+  STATIC.push([el.firstChild || el.appendChild(document.createTextNode("")), "nodeValue", ar, en || ar]);
+};
+const applyContent = c => {
+  if (!c) return;
+  const t = (k) => c[k] || {};
+  setPair("heroTitle", t("heroTitle").ar, t("heroTitle").en);
+  setPair("heroLead", t("heroLead").ar, t("heroLead").en);
+  setPair("courseTitleHome", t("courseTitle").ar, t("courseTitle").en);
+  setPair("courseTitle", t("courseTitle").ar, t("courseTitle").en);
+  setPair("courseLeadHome", t("courseLead").ar, t("courseLead").en);
+  setPair("courseLead", t("courseLead").ar, t("courseLead").en);
+  if (Array.isArray(c.episodes) && c.episodes.length) EPI = c.episodes;
+  if (c.email) {
+    EMAIL = c.email;
+    $("mailLink").textContent = EMAIL;
+    $("mailLink").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL);
+    setPair("footNote", "للتعاون والإعلانات: " + EMAIL + " · © 2026 دليلك", "Collaborations and ads: " + EMAIL + " · © 2026 Dalilok");
+  }
+  if (c.instagram) $("igLink").href = c.instagram;
+};
 const render = data => { DATA = data; VIDEOS = (data.videos || []).map(x => ({...x, c: CATS[x.c] ? x.c : catOf(x.t)})); paint(); };
 const paint = () => {
   const data = DATA;
@@ -409,9 +435,9 @@ const paint = () => {
   drawLib();
 };
 
-const ep = (t, i) => `<li><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(t)}</span><em>${L("قريبا", "Soon")}</em></li>`;
+const ep = (t, i) => { const e = EPI[i] || {}; return `<li><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(t)}</span>${e.link ? `<a class="lnk" href="${esc(e.link)}">${L("شاهد ←", "Watch →")}</a>` : `<em>${L("قريبا", "Soon")}</em>`}</li>`; };
 const paintStatic = () => {
-  const E = EPISODES_I18N[lang];
+  const E = EPI.length ? EPI.map((e, i) => (lang === "en" ? e.en : e.ar) || e.ar || EPISODES_I18N[lang][i] || "") : EPISODES_I18N[lang];
   $("epsHome").innerHTML = E.slice(0, 3).map(ep).join("");
   $("epsFull").innerHTML = E.map(ep).join("");
   $("files").innerHTML = E.map((t, i) =>
@@ -426,14 +452,15 @@ $("topics").addEventListener("click", e => { const a = e.target.closest("[data-c
 addEventListener("claude:export", e => e.detail.setRows("#lib", VIDEOS.map(x => ({"العنوان": x.t, "التصنيف": CATS[x.c].name, "المدة": x.d, "المشاهدات": x.v || "", "الرابط": urlOf(x)}))));
 
 /* البيانات تُقرأ من data.json الذي يحدّثه GitHub كل يوم */
-fetch("data.json", {cache: "no-store"})
+fetch("content.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null).then(applyContent)
+  .then(() => fetch("data.json", {cache: "no-store"}))
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(render)
   .catch(() => { paint(); $("lib").innerHTML = `<div class="empty">${L("تعذّر تحميل الدروس.", "Could not load the lessons.")} <a class="lnk" href="${chUrl}/videos">${L("شاهدها على يوتيوب", "Watch them on YouTube")}</a></div>`; });
 
 $("copyMail").addEventListener("click", () => {
   const b = $("copyMail"), done = () => { b.textContent = L("نُسخ ✓", "Copied ✓"); setTimeout(() => { b.textContent = L("نسخ الإيميل", "Copy email"); }, 2000); };
-  navigator.clipboard?.writeText("dalilokchannel@gmail.com").then(done).catch(() => { b.textContent = "dalilokchannel@gmail.com"; });
+  navigator.clipboard?.writeText(EMAIL).then(done).catch(() => { b.textContent = EMAIL; });
 });
 $("langBtn").addEventListener("click", () => {
   lang = lang === "ar" ? "en" : "ar";

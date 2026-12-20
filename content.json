@@ -1,0 +1,47 @@
+{
+ "heroTitle": {
+  "ar": "تعلّم المونتاج الاحترافي بأبسط طريقة",
+  "en": "Learn professional video editing, the simple way"
+ },
+ "heroLead": {
+  "ar": "هنا تجد كل ما تحتاجه لتتعلّم المونتاج حتى لو كنت مبتدئا.",
+  "en": "Everything you need to learn video editing, even if you are a complete beginner."
+ },
+ "courseTitle": {
+  "ar": "كابكات للحاسوب من الصفر إلى الاحتراف",
+  "en": "CapCut for PC, from zero to pro"
+ },
+ "courseLead": {
+  "ar": "من فتح البرنامج لأول مرة إلى تصدير فيديو احترافي. كل حلقة تبني على التي قبلها، ومعها ملف مشروع جاهز للتطبيق.",
+  "en": "From opening the app for the first time to exporting a professional video. Each episode builds on the last one and comes with a ready project file to practice on."
+ },
+ "episodes": [
+  {
+   "ar": "التعرّف على كابكات للحاسوب وتنظيم المشروع",
+   "en": "Getting to know CapCut for PC and organizing your project",
+   "link": ""
+  },
+  {
+   "ar": "القص والإيقاع: أساس أي مونتاج احترافي",
+   "en": "Cutting and pacing: the base of every professional edit",
+   "link": ""
+  },
+  {
+   "ar": "النصوص المتحركة والترجمة التلقائية",
+   "en": "Animated text and auto captions",
+   "link": ""
+  },
+  {
+   "ar": "الانتقالات والتأثيرات وتصحيح الألوان",
+   "en": "Transitions, effects and color correction",
+   "link": ""
+  },
+  {
+   "ar": "الصوت والموسيقى والتصدير بأفضل جودة",
+   "en": "Sound, music and exporting at the best quality",
+   "link": ""
+  }
+ ],
+ "email": "dalilokchannel@gmail.com",
+ "instagram": "https://www.instagram.com/dalilok_channel/"
+}
