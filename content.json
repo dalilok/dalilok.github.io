@@ -28,24 +28,7 @@
  ],
  "email": "dalilokchannel@gmail.com",
  "instagram": "https://www.instagram.com/dalilok_channel/",
- "texts": {
-  "تعلّم المونتاج الاحترافي بأبسط طريقة": {
-   "ar": "تعلّم المونتاج الاحترافي بأبسط طريقة",
-   "en": "Learn professional video editing, the simple way"
-  },
-  "هنا تجد كل ما تحتاجه لتتعلّم المونتاج حتى لو كنت مبتدئا.": {
-   "ar": "هنا تجد كل ما تحتاجه لتتعلّم المونتاج حتى لو كنت مبتدئا.",
-   "en": "Everything you need to learn video editing, even if you are a complete beginner."
-  },
-  "كابكات للحاسوب من الصفر إلى الاحتراف": {
-   "ar": "كابكات للحاسوب من الصفر إلى الاحتراف",
-   "en": "CapCut for PC, from zero to pro"
-  },
-  "من فتح البرنامج لأول مرة إلى تصدير فيديو احترافي. كل حلقة تبني على التي قبلها، ومعها ملف مشروع جاهز للتطبيق.": {
-   "ar": "من فتح البرنامج لأول مرة إلى تصدير فيديو احترافي. كل حلقة تبني على التي قبلها، ومعها ملف مشروع جاهز للتطبيق.",
-   "en": "From opening the app for the first time to exporting a professional video. Each episode builds on the last one and comes with a ready project file to practice on."
-  }
- },
+ "texts": {},
  "categories": [
   {
    "key": "capcut",
@@ -86,6 +69,14 @@
    "descAr": "الصوت والتصميم والصور المصغرة، ببرامج مجانية",
    "descEn": "Audio, design and thumbnails, with free apps",
    "color": "#123a52"
+  },
+  {
+   "key": "cmxvwj3ip",
+   "ar": "مونتاج الريلز  الاحترافي",
+   "en": "",
+   "descAr": "مونتاج ريلز  احترافي على تطبيقات متنوعة",
+   "descEn": "",
+   "color": "#2a2f30"
   }
  ],
  "home": [
