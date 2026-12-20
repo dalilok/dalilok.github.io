@@ -72,9 +72,12 @@ for (const v of videos) {
   let e = byId.get(v.id);
   if (!e) { e = { "العنوان": v.t, "القسم": KEY_NAME[auto(v.t)], "id": v.id }; cats["الفيديوهات"].unshift(e); byId.set(v.id, e); }
   e["العنوان"] = v.t;
-  const name = String(e["القسم"] || "").trim();
-  v.c = NAMES[name] || auto(v.t);
-  if (!NAMES[name]) console.log(`قسم غير معروف "${name}" للفيديو ${v.id}، استعملت التصنيف التلقائي`);
+  // القسم يمكن أن يكون اسما واحدا أو قائمة أسماء (الفيديو في أكثر من قسم)
+  const names = (Array.isArray(e["القسم"]) ? e["القسم"] : [e["القسم"]]).map(n => String(n || "").trim()).filter(Boolean);
+  const keys = [...new Set(names.map(n => NAMES[n]).filter(Boolean))];
+  for (const n of names) if (!NAMES[n]) console.log(`قسم غير معروف "${n}" للفيديو ${v.id}`);
+  v.cs = keys.length ? keys : [auto(v.t)];
+  v.c = v.cs[0];
 }
 cats["الأقسام المتاحة"] = CATLIST.map(c => String(c.ar).trim());
 await writeFile("categories.json", JSON.stringify(cats, null, 1) + "\n");
