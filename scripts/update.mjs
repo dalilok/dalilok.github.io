@@ -1,4 +1,4 @@
-// يجلب آخر فيديوهات قناة دليلك وأرقامها من YouTube Data API ويكتب data.json
+// يجلب آخر فيديوهات قناة دليلك الطويلة وأرقامها من YouTube Data API ويكتب data.json (الشورتس لا تُحسب ولا تظهر)
 // يعمل في GitHub Actions مرة كل يوم. يحتاج المفتاح في السر YT_API_KEY.
 import { writeFile } from "node:fs/promises";
 
@@ -49,7 +49,7 @@ videos.sort((a, b) => b.p.localeCompare(a.p));
 const data = {
   updated: new Date().toISOString(),
   subscribers: +ch.statistics.subscriberCount || 0,
-  videoCount: +ch.statistics.videoCount || videos.length,
+  videoCount: videos.length, // الفيديوهات الطويلة فقط، بدون الشورتس
   videos
 };
 await writeFile("data.json", JSON.stringify(data, null, 1));
