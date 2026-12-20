@@ -158,7 +158,7 @@ footer nav{flex:none;justify-content:flex-start}
         <a class="btn y" href="https://www.youtube.com/channel/UCYSyVgXzbOpOq5QcbhAJCCg?sub_confirmation=1">اشترك في القناة</a>
         <a class="btn o" href="#videos">تصفّح الدروس</a>
       </div>
-      <div class="facts"><span><b id="subs">26.9 ألف</b> مشترك</span><span><b id="vcount">50</b> درسا مجانيا</span></div>
+      <div class="facts"><span><b id="subs">26.9 ألف</b> مشترك</span><span><b id="vcount">26</b> درسا مجانيا</span></div>
       <div class="stage"><div class="player" id="latestPlayer"></div></div>
       <div class="cap">
         <div><p class="kick" style="margin:0">أحدث فيديو</p><h3 id="latestTitle" dir="rtl" lang="ar"></h3></div>
@@ -388,7 +388,7 @@ const paint = () => {
   applyStatic();
   paintStatic();
   if (data.subscribers) $("subs").textContent = num(data.subscribers);
-  if (data.videoCount) $("vcount").textContent = data.videoCount;
+  $("vcount").textContent = VIDEOS.length; // الفيديوهات الطويلة فقط
 
   const latest = VIDEOS[0];
   if (latest) {
@@ -396,9 +396,8 @@ const paint = () => {
     $("latestLink").href = urlOf(latest);
     $("latestPlayer").innerHTML = thumb(latest) + `<button class="play" id="playBtn" aria-label="${L("شغّل أحدث فيديو", "Play the latest video")}"></button>`;
     $("playBtn").addEventListener("click", () => {
-      if (!isLive) { window.open(urlOf(latest), "_blank"); return; }
-      const list = "UU" + CHANNEL_ID.slice(2);
-      $("latestPlayer").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${list}&autoplay=1" title="أحدث فيديو" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      if (!isLive || !latest.id) { window.open(urlOf(latest), "_blank"); return; }
+      $("latestPlayer").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(latest.id)}?autoplay=1" title="${esc(latest.t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     });
   }
   $("popular").innerHTML = [...VIDEOS].filter(x => x.v).sort((a, b) => b.v - a.v).slice(0, 4).map(card).join("");
