@@ -1,0 +1,56 @@
+// يجلب آخر فيديوهات قناة دليلك وأرقامها من YouTube Data API ويكتب data.json
+// يعمل في GitHub Actions مرة كل يوم. يحتاج المفتاح في السر YT_API_KEY.
+import { writeFile } from "node:fs/promises";
+
+const KEY = process.env.YT_API_KEY;
+const CHANNEL_ID = "UCYSyVgXzbOpOq5QcbhAJCCg";
+const MIN_SECONDS = 181; // أقصر من 3 دقائق = Shorts، لا تظهر في المكتبة
+if (!KEY) { console.error("YT_API_KEY is missing"); process.exit(1); }
+
+const api = async (path, params) => {
+  const u = new URL("https://www.googleapis.com/youtube/v3/" + path);
+  for (const [k, v] of Object.entries({ ...params, key: KEY })) u.searchParams.set(k, v);
+  const r = await fetch(u);
+  if (!r.ok) throw new Error(path + " " + r.status + " " + (await r.text()));
+  return r.json();
+};
+
+const secs = iso => {
+  const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso || "") || [];
+  return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0);
+};
+const clock = s => {
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`;
+};
+
+const ch = (await api("channels", { part: "statistics,contentDetails", id: CHANNEL_ID })).items[0];
+const uploads = ch.contentDetails.relatedPlaylists.uploads;
+
+const ids = [];
+let pageToken = "";
+do {
+  const p = await api("playlistItems", { part: "contentDetails", playlistId: uploads, maxResults: 50, ...(pageToken && { pageToken }) });
+  ids.push(...p.items.map(i => i.contentDetails.videoId));
+  pageToken = p.nextPageToken || "";
+} while (pageToken && ids.length < 500);
+
+const videos = [];
+for (let i = 0; i < ids.length; i += 50) {
+  const r = await api("videos", { part: "snippet,contentDetails,statistics,status", id: ids.slice(i, i + 50).join(",") });
+  for (const v of r.items) {
+    const s = secs(v.contentDetails.duration);
+    if (v.status.privacyStatus !== "public" || s < MIN_SECONDS || v.snippet.liveBroadcastContent !== "none") continue;
+    videos.push({ id: v.id, t: v.snippet.title, d: clock(s), v: +v.statistics.viewCount || 0, p: v.snippet.publishedAt });
+  }
+}
+videos.sort((a, b) => b.p.localeCompare(a.p));
+
+const data = {
+  updated: new Date().toISOString(),
+  subscribers: +ch.statistics.subscriberCount || 0,
+  videoCount: +ch.statistics.videoCount || videos.length,
+  videos
+};
+await writeFile("data.json", JSON.stringify(data, null, 1));
+console.log(`OK: ${videos.length} videos, ${data.subscribers} subscribers`);
