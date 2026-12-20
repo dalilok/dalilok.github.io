@@ -73,6 +73,7 @@ nav a.on{color:var(--ink);background:var(--s2)}
 .c-phone{--g:#2e2550}
 .c-ai{--g:#1f5a5b}
 .c-tips{--g:#4a3d10}.c-tips i{color:var(--yel)}
+.c-tools{--g:#123a52}
 .v h3{font-size:16px;line-height:1.6;margin:12px 0 2px}
 .v:hover h3{color:var(--yel)}
 .v .m{font-size:14px;color:var(--mut)}
@@ -88,15 +89,14 @@ nav a.on{color:var(--ink);background:var(--s2)}
 .tp span{font-size:15px;color:var(--mut)}
 .tp em{font-style:normal;color:var(--yel);font-size:14px;font-weight:600}
 
-.course{background:var(--yel);color:#0b0d0d}
+.course{background:radial-gradient(60% 120% at 100% 0%,#fdc90014,transparent 60%),var(--s1);border-block:1px solid var(--line)}
 .course .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.course .kick{color:#0b0d0d;opacity:.7}
-.course .btn.y{background:#0b0d0d;color:var(--yel)}
-.eps{list-style:none;margin:0;padding:0;border-top:1px solid #0b0d0d33}
-.eps li{display:flex;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid #0b0d0d33}
-.eps li b{flex:none;font:800 15px "Noto Kufi Arabic",sans-serif;width:2.4em;opacity:.55}
+.course p{color:#d7dcda}
+.eps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.eps li{display:flex;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}
+.eps li b{flex:none;font:800 15px "Noto Kufi Arabic",sans-serif;width:2.4em;color:var(--yel)}
 .eps li span{flex:1;font-weight:500}
-.eps li em{font-style:normal;font-size:13px;font-weight:600;opacity:.6;flex:none}
+.eps li em{font-style:normal;font-size:13px;font-weight:600;color:var(--mut);flex:none}
 @media(max-width:820px){.course .wrap{grid-template-columns:minmax(0,1fr)}}
 
 .news{background:radial-gradient(70% 120% at 100% 0%,#1f5a5b66,transparent 60%),var(--s1);border-block:1px solid var(--line)}
@@ -278,7 +278,8 @@ footer nav{flex:none;justify-content:flex-start}
     <nav aria-label="روابط">
       <a href="https://www.youtube.com/channel/UCYSyVgXzbOpOq5QcbhAJCCg">يوتيوب</a>
       <a href="https://www.instagram.com/dalilok_channel/">إنستغرام</a>
-      <a href="mailto:dalilokchannel@gmail.com" style="direction:ltr">dalilokchannel@gmail.com</a>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dalilokchannel@gmail.com" target="_blank" rel="noopener" style="direction:ltr">dalilokchannel@gmail.com</a>
+      <button class="lang" type="button" id="copyMail">نسخ الإيميل</button>
     </nav>
     <p class="mut small" style="margin:0;flex-basis:100%">للتعاون والإعلانات: dalilokchannel@gmail.com · © 2026 دليلك</p>
   </div>
@@ -300,7 +301,8 @@ const CATS_I18N = {
   capcut:{ar:["كابكات","الحاسوب والهاتف، من الصفر للاحتراف"], en:["CapCut","PC and phone, from zero to pro"], cls:"c-capcut"},
   phone:{ar:["تطبيقات الهاتف","VN وبدائل مجانية للمونتاج من الهاتف"], en:["Phone apps","VN and free apps for editing on your phone"], cls:"c-phone"},
   ai:{ar:["الذكاء الاصطناعي","أدوات تصنع معك الفيديو من الفكرة إلى النهاية"], en:["AI tools","Tools that build the video with you, from idea to export"], cls:"c-ai"},
-  tips:{ar:["نصائح المونتاج","كيف تبدأ، وكيف تجعل الفيديو ممتعا"], en:["Editing tips","How to start, and how to keep viewers watching"], cls:"c-tips"}
+  tips:{ar:["نصائح المونتاج","كيف تبدأ، وكيف تجعل الفيديو ممتعا"], en:["Editing tips","How to start, and how to keep viewers watching"], cls:"c-tips"},
+  tools:{ar:["أدوات أخرى مفيدة","الصوت والتصميم والصور المصغرة، ببرامج مجانية"], en:["Other useful tools","Audio, design and thumbnails, with free apps"], cls:"c-tools"}
 };
 const CATS = {};
 const setCats = () => { for (const [k, c] of Object.entries(CATS_I18N)) CATS[k] = {name: c[lang][0], desc: c[lang][1], cls: c.cls}; };
@@ -334,7 +336,7 @@ const DICT = {
   "الصوت والموسيقى والتصدير بأفضل جودة":"Sound, music and exporting at the best quality",
   "ملفات المشاريع":"Project files", "تُضاف هنا مع نزول كل حلقة، للتحميل مجانا.":"Added here with each episode, free to download.",
   "كن أول من يعرف بنزول الكورس":"Be the first to know when the course is out", "نبّهني":"Notify me",
-  "روابط":"Links", "يوتيوب":"YouTube", "إنستغرام":"Instagram",
+  "روابط":"Links", "نسخ الإيميل":"Copy email", "يوتيوب":"YouTube", "إنستغرام":"Instagram",
   "للتعاون والإعلانات: dalilokchannel@gmail.com · © 2026 دليلك":"Collaborations and ads: dalilokchannel@gmail.com · © 2026 Dalilok"
 };
 /* نحفظ النصوص الثابتة قبل رسم المحتوى المتغير */
@@ -353,9 +355,10 @@ const applyStatic = () => {
   const b = $("langBtn"); b.textContent = L("EN", "عربي"); b.setAttribute("aria-label", L("English", "العربية"));
 };
 /* التصنيف يُحسب تلقائيا من كلمات العنوان */
-const catOf = t => /ذكاء|claude|higgsfield|\bai\b|veo|kling/i.test(t) ? "ai"
-  : /كابكات|كاب كات|capcut/i.test(t) ? "capcut"
-  : /هاتف|الموبايل|vn|alight|inshot/i.test(t) ? "phone" : "tips";
+const catOf = t => /ذكاء|claude|higgsfield|\bai\b|veo|kling|شخصية/i.test(t) ? "ai"
+  : /كابكات|كاب كات|capcut|انتقال|transition/i.test(t) ? "capcut"
+  : /هاتف|الموبايل|\bvn\b|alight|inshot/i.test(t) ? "phone"
+  : /صوت|audio|كانفا|canva|صورة مصغرة|thumbnail|أداة|برنامج مجاني/i.test(t) ? "tools" : "tips";
 
 const EPISODES_I18N = {
   ar: ["التعرّف على كابكات للحاسوب وتنظيم المشروع", "القص والإيقاع: أساس أي مونتاج احترافي", "النصوص المتحركة والترجمة التلقائية", "الانتقالات والتأثيرات وتصحيح الألوان", "الصوت والموسيقى والتصدير بأفضل جودة"],
@@ -382,7 +385,7 @@ const drawLib = () => {
 };
 
 let DATA = {};
-const render = data => { DATA = data; VIDEOS = (data.videos || []).map(x => ({...x, c: catOf(x.t)})); paint(); };
+const render = data => { DATA = data; VIDEOS = (data.videos || []).map(x => ({...x, c: CATS[x.c] ? x.c : catOf(x.t)})); paint(); };
 const paint = () => {
   const data = DATA;
   applyStatic();
@@ -428,6 +431,10 @@ fetch("data.json", {cache: "no-store"})
   .then(render)
   .catch(() => { paint(); $("lib").innerHTML = `<div class="empty">${L("تعذّر تحميل الدروس.", "Could not load the lessons.")} <a class="lnk" href="${chUrl}/videos">${L("شاهدها على يوتيوب", "Watch them on YouTube")}</a></div>`; });
 
+$("copyMail").addEventListener("click", () => {
+  const b = $("copyMail"), done = () => { b.textContent = L("نُسخ ✓", "Copied ✓"); setTimeout(() => { b.textContent = L("نسخ الإيميل", "Copy email"); }, 2000); };
+  navigator.clipboard?.writeText("dalilokchannel@gmail.com").then(done).catch(() => { b.textContent = "dalilokchannel@gmail.com"; });
+});
 $("langBtn").addEventListener("click", () => {
   lang = lang === "ar" ? "en" : "ar";
   try { localStorage.setItem("lang", lang); } catch (e) {}
