@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم دليلك</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d0d;--s1:#121616;--s2:#181e1e;--line:#232b2b;--yel:#fdc900;--ink:#f3f2ec;--mut:#9ba6a5;--red:#ff6b5b;--grn:#4ade80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;line-height:1.3;margin:0 0 .4em}
+h1{font-size:clamp(24px,4vw,34px)}h2{font-size:22px}
+header{position:sticky;top:0;z-index:5;background:#0b0d0de6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:1000px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hd img{width:40px;height:40px}
+.hd b{font:800 18px "Noto Kufi Arabic",sans-serif;flex:1}
+main{max-width:1000px;margin:auto;padding:24px 16px 120px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-decoration:none}
+.btn.y{background:var(--yel);color:#0b0d0d}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+input,select,textarea{font:16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.tab.on{background:var(--yel);color:#0b0d0d;border-color:var(--yel)}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 200px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--s2)}
+.row .t{font-weight:500;line-height:1.5}
+.row .t small{display:block;color:var(--mut);font-weight:400}
+.row.changed{background:linear-gradient(90deg,transparent,#fdc90012)}
+@media(max-width:640px){.row{grid-template-columns:96px minmax(0,1fr)}.row img{width:96px}.row select{grid-column:1/-1}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.en{direction:ltr;text-align:left}
+.ep{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.bar{position:fixed;bottom:0;inset-inline:0;background:#0b0d0df2;border-top:1px solid var(--line);padding:12px 16px}
+.bar .in{max-width:1000px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.msg{flex:1;font-weight:600}
+.msg.ok{color:var(--grn)}.msg.err{color:var(--red)}
+.hide{display:none!important}
+.steps{padding-inline-start:20px;color:var(--mut)}
+.filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.filter input{flex:1 1 220px;width:auto}.filter select{flex:0 1 220px;width:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <img src="../logo.png" alt="">
+    <b>لوحة تحكم دليلك</b>
+    <a class="btn o" href="../" target="_blank" rel="noopener">فتح الموقع</a>
+    <button class="btn o hide" type="button" id="logout">تسجيل الخروج</button>
+  </div>
+</header>
+
+<main>
+  <!-- تسجيل الدخول -->
+  <section id="login" class="card">
+    <h1>تسجيل الدخول</h1>
+    <p class="mut">الصق مفتاح GitHub الخاص بك مرة واحدة. يُحفظ في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub.</p>
+    <label for="token">مفتاح GitHub</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+    <p style="margin-top:14px"><button class="btn y" type="button" id="loginBtn">دخول</button></p>
+    <p class="msg err" id="loginMsg"></p>
+  </section>
+
+  <!-- اللوحة -->
+  <section id="panel" class="hide">
+    <div class="tabs" role="tablist">
+      <button class="tab on" type="button" data-t="vids">أقسام الفيديوهات</button>
+      <button class="tab" type="button" data-t="texts">نصوص الموقع</button>
+      <button class="tab" type="button" data-t="course">الكورس</button>
+      <button class="tab" type="button" data-t="contact">التواصل</button>
+    </div>
+
+    <div data-p="vids">
+      <div class="card">
+        <h2>أقسام الفيديوهات</h2>
+        <p class="mut small">اختر القسم المناسب لكل فيديو، ثم اضغط "حفظ". الفيديوهات الجديدة تظهر هنا وحدها.</p>
+        <div class="filter">
+          <input id="q" type="search" placeholder="ابحث عن فيديو" aria-label="ابحث عن فيديو">
+          <select id="qc" aria-label="عرض قسم"><option value="">كل الأقسام</option></select>
+        </div>
+        <div id="vlist"></div>
+      </div>
+    </div>
+
+    <div data-p="texts" class="hide">
+      <div class="card">
+        <h2>أعلى الصفحة الرئيسية</h2>
+        <label for="heroTitle_ar">العنوان الكبير</label>
+        <div class="pair"><input id="heroTitle_ar"><input id="heroTitle_en" class="en" placeholder="English (optional)"></div>
+        <label for="heroLead_ar">الجملة تحت العنوان</label>
+        <div class="pair"><textarea id="heroLead_ar"></textarea><textarea id="heroLead_en" class="en" placeholder="English (optional)"></textarea></div>
+      </div>
+    </div>
+
+    <div data-p="course" class="hide">
+      <div class="card">
+        <h2>صفحة الكورس</h2>
+        <label for="courseTitle_ar">عنوان الكورس</label>
+        <div class="pair"><input id="courseTitle_ar"><input id="courseTitle_en" class="en" placeholder="English (optional)"></div>
+        <label for="courseLead_ar">وصف الكورس</label>
+        <div class="pair"><textarea id="courseLead_ar"></textarea><textarea id="courseLead_en" class="en" placeholder="English (optional)"></textarea></div>
+      </div>
+      <div class="card">
+        <h2>الحلقات</h2>
+        <p class="mut small">عندما تنشر حلقة، الصق رابطها على يوتيوب، فيتحوّل "قريبا" إلى زر "شاهد".</p>
+        <div id="eps"></div>
+        <p style="margin-top:12px"><button class="btn o" type="button" id="addEp">+ إضافة حلقة</button></p>
+      </div>
+    </div>
+
+    <div data-p="contact" class="hide">
+      <div class="card">
+        <h2>التواصل</h2>
+        <label for="email">إيميل التعاون</label>
+        <input id="email" type="email" class="en">
+        <label for="instagram">رابط إنستغرام</label>
+        <input id="instagram" type="url" class="en">
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="bar hide" id="bar">
+  <div class="in">
+    <span class="msg" id="msg" role="status"></span>
+    <button class="btn o" type="button" id="reload">تراجع عن التغييرات</button>
+    <button class="btn y" type="button" id="save">حفظ</button>
+  </div>
+</div>
+
+<script>
+{
+const OWNER = "dalilok", REPO = "dalilok.github.io", BRANCH = "main";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const CATS = ["كابكات", "تطبيقات الهاتف", "الذكاء الاصطناعي", "نصائح المونتاج", "أدوات أخرى مفيدة"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+let token = "";
+try { token = localStorage.getItem("dalilokToken") || ""; } catch (e) {}
+
+const msg = (t, kind) => { $("msg").textContent = t; $("msg").className = "msg" + (kind ? " " + kind : ""); };
+const dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const enc = str => { const b = new TextEncoder().encode(str); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+
+const gh = async (path, opts = {}) => {
+  const r = await fetch(API + path + (opts.method ? "" : `?ref=${BRANCH}&t=${Date.now()}`), {
+    ...opts,
+    headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", ...(opts.body ? { "Content-Type": "application/json" } : {}) }
+  });
+  if (!r.ok) { const e = new Error(r.status + ""); e.status = r.status; throw e; }
+  return r.json();
+};
+const readJSON = async path => { const f = await gh(path); return { sha: f.sha, json: JSON.parse(dec(f.content)) }; };
+const writeJSON = (path, obj, sha, message) => gh(path, { method: "PUT", body: JSON.stringify({ message, branch: BRANCH, sha, content: enc(JSON.stringify(obj, null, 1) + "\n") }) });
+
+let CATFILE = null, DATA = null, CONTENT = null, ORIG = { cats: {}, content: "" };
+
+/* ---------- الفيديوهات ---------- */
+const vids = () => {
+  const list = (CATFILE.json["الفيديوهات"] || []);
+  const info = Object.fromEntries((DATA?.videos || []).map(v => [v.id, v]));
+  return list.map(e => ({ ...e, info: info[e.id] || {} })).filter(e => info[e.id] || !DATA);
+};
+const drawVids = () => {
+  const q = $("q").value.trim(), qc = $("qc").value;
+  const rows = vids().filter(e => (!q || String(e["العنوان"]).includes(q)) && (!qc || e["القسم"] === qc));
+  $("vlist").innerHTML = rows.map(e => `
+    <div class="row${ORIG.cats[e.id] !== e["القسم"] ? " changed" : ""}">
+      <img src="https://i.ytimg.com/vi/${esc(e.id)}/mqdefault.jpg" alt="" loading="lazy">
+      <div class="t">${esc(e["العنوان"])}<small>${esc(e.info.d || "")}${e.info.v ? " · " + Number(e.info.v).toLocaleString("ar") + " مشاهدة" : ""}</small></div>
+      <select data-id="${esc(e.id)}" aria-label="قسم الفيديو">${CATS.map(c => `<option${c === e["القسم"] ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
+    </div>`).join("") || `<p class="mut">لا يوجد فيديو بهذا الاسم.</p>`;
+};
+$("vlist").addEventListener("change", e => {
+  const s = e.target.closest("select[data-id]"); if (!s) return;
+  const it = CATFILE.json["الفيديوهات"].find(x => x.id === s.dataset.id); if (it) it["القسم"] = s.value;
+  drawVids(); dirty();
+});
+$("q").addEventListener("input", drawVids);
+$("qc").addEventListener("change", drawVids);
+$("qc").innerHTML += CATS.map(c => `<option>${esc(c)}</option>`).join("");
+
+/* ---------- النصوص ---------- */
+const FIELDS = ["heroTitle", "heroLead", "courseTitle", "courseLead"];
+const drawEps = () => {
+  $("eps").innerHTML = CONTENT.episodes.map((e, i) => `
+    <div class="ep">
+      <label>الحلقة ${i + 1}</label>
+      <div class="pair"><input data-ep="${i}" data-k="ar" value="${esc(e.ar)}" aria-label="عنوان الحلقة ${i + 1}"><input data-ep="${i}" data-k="en" class="en" value="${esc(e.en)}" placeholder="English (optional)" aria-label="English title ${i + 1}"></div>
+      <div class="pair" style="margin-top:8px"><input data-ep="${i}" data-k="link" class="en" value="${esc(e.link)}" placeholder="رابط الحلقة على يوتيوب (اتركه فارغا = قريبا)" aria-label="رابط الحلقة ${i + 1}"><button class="btn o" type="button" data-del="${i}">حذف الحلقة</button></div>
+    </div>`).join("");
+};
+const fillTexts = () => {
+  for (const f of FIELDS) { $(f + "_ar").value = CONTENT[f]?.ar || ""; $(f + "_en").value = CONTENT[f]?.en || ""; }
+  $("email").value = CONTENT.email || ""; $("instagram").value = CONTENT.instagram || "";
+  drawEps();
+};
+const readTexts = () => {
+  for (const f of FIELDS) CONTENT[f] = { ar: $(f + "_ar").value.trim(), en: $(f + "_en").value.trim() };
+  CONTENT.email = $("email").value.trim(); CONTENT.instagram = $("instagram").value.trim();
+};
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.ep) CONTENT.episodes[+t.dataset.ep][t.dataset.k] = t.value.trim();
+  if (t.closest("[data-p=texts],[data-p=course],[data-p=contact]")) { readTexts(); dirty(); }
+});
+$("eps").addEventListener("click", e => {
+  const b = e.target.closest("[data-del]"); if (!b) return;
+  CONTENT.episodes.splice(+b.dataset.del, 1); drawEps(); dirty();
+});
+$("addEp").addEventListener("click", () => { CONTENT.episodes.push({ ar: "", en: "", link: "" }); drawEps(); dirty(); });
+
+/* ---------- الحفظ ---------- */
+const changes = () => {
+  const cats = CATFILE ? CATFILE.json["الفيديوهات"].filter(e => ORIG.cats[e.id] !== e["القسم"]).length : 0;
+  const texts = CONTENT && JSON.stringify(CONTENT) !== ORIG.content;
+  return { cats, texts };
+};
+const dirty = () => {
+  const c = changes(), n = c.cats + (c.texts ? 1 : 0);
+  msg(n ? `لديك تغييرات غير محفوظة${c.cats ? ` (${c.cats} فيديو)` : ""}${c.texts ? " (نصوص)" : ""}` : "لا توجد تغييرات");
+};
+$("save").addEventListener("click", async () => {
+  const c = changes();
+  if (!c.cats && !c.texts) { msg("لا توجد تغييرات للحفظ"); return; }
+  if (CONTENT.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONTENT.email)) { msg("الإيميل غير صحيح", "err"); return; }
+  $("save").disabled = true; msg("جارٍ الحفظ...");
+  try {
+    if (c.cats) {
+      const want = Object.fromEntries(CATFILE.json["الفيديوهات"].filter(e => ORIG.cats[e.id] !== e["القسم"]).map(e => [e.id, e["القسم"]]));
+      const fresh = await readJSON("categories.json");
+      for (const e of fresh.json["الفيديوهات"]) if (want[e.id]) e["القسم"] = want[e.id];
+      await writeJSON("categories.json", fresh.json, fresh.sha, "تغيير أقسام الفيديوهات من لوحة التحكم");
+    }
+    if (c.texts) {
+      let sha; try { sha = (await gh("content.json")).sha; } catch (e) { if (e.status !== 404) throw e; }
+      await writeJSON("content.json", CONTENT, sha, "تعديل نصوص الموقع من لوحة التحكم");
+    }
+    await load(true);
+    msg("تم الحفظ ✓ يتحدّث الموقع خلال دقيقة أو دقيقتين.", "ok");
+  } catch (e) {
+    msg(e.status === 401 || e.status === 403 ? "المفتاح لا يملك صلاحية الحفظ أو انتهت صلاحيته. سجّل الخروج وأدخل مفتاحا جديدا." : "لم يتم الحفظ، حاول مرة أخرى.", "err");
+  } finally { $("save").disabled = false; }
+});
+$("reload").addEventListener("click", () => load());
+
+/* ---------- التحميل ---------- */
+const load = async (quiet) => {
+  if (!quiet) msg("جارٍ التحميل...");
+  CATFILE = await readJSON("categories.json");
+  try { DATA = (await readJSON("data.json")).json; } catch (e) { DATA = null; }
+  try { CONTENT = (await readJSON("content.json")).json; } catch (e) { if (e.status !== 404) throw e; CONTENT = {}; }
+  CONTENT.episodes = Array.isArray(CONTENT.episodes) ? CONTENT.episodes : [];
+  ORIG.cats = Object.fromEntries(CATFILE.json["الفيديوهات"].map(e => [e.id, e["القسم"]]));
+  ORIG.content = JSON.stringify(CONTENT);
+  drawVids(); fillTexts();
+  if (!quiet) msg("لا توجد تغييرات");
+};
+
+const start = async () => {
+  try {
+    await load();
+    $("login").classList.add("hide"); $("panel").classList.remove("hide"); $("bar").classList.remove("hide"); $("logout").classList.remove("hide");
+  } catch (e) {
+    $("login").classList.remove("hide"); $("panel").classList.add("hide"); $("bar").classList.add("hide");
+    $("loginMsg").textContent = e.status === 401 ? "المفتاح غير صحيح أو انتهت صلاحيته." : e.status === 404 || e.status === 403 ? "المفتاح لا يملك صلاحية على مستودع الموقع." : "تعذّر الاتصال بـ GitHub، حاول مرة أخرى.";
+  }
+};
+
+$("loginBtn").addEventListener("click", () => {
+  const v = $("token").value.trim(); if (!v) return;
+  token = v; $("token").value = "";
+  try { localStorage.setItem("dalilokToken", token); } catch (e) {}
+  $("loginMsg").textContent = ""; start();
+});
+$("token").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+$("logout").addEventListener("click", () => {
+  try { localStorage.removeItem("dalilokToken"); } catch (e) {}
+  token = ""; location.reload();
+});
+document.querySelector(".tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("[data-p]").forEach(p => p.classList.toggle("hide", p.dataset.p !== b.dataset.t));
+});
+addEventListener("beforeunload", e => { const c = changes(); if (c.cats || c.texts) e.preventDefault(); });
+
+if (token) start();
+}
+</script>
+</body>
+</html>
